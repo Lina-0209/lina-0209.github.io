@@ -42,6 +42,8 @@ html[lang="zh-CN"] .research-line{font-size:27px;line-height:1.5;letter-spacing:
 
 .boolean-mark{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:#f2f6fc;border:1px solid #e0e8f3;color:#3169a2}.boolean-mark>span{font-size:42px;font-weight:600;letter-spacing:-2px}.boolean-mark>small{font-size:10px;letter-spacing:.02em;color:#5c7896}
 
+.navigation-mark{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;aspect-ratio:1.7/1;height:auto;background:#f2f6fc;border:1px solid #e0e8f3;color:#3169a2;text-align:center}.navigation-mark>span{font-size:36px;font-weight:600;letter-spacing:-1.5px}.navigation-mark>small{padding:0 10px;font-size:10px;line-height:1.5;letter-spacing:0;color:#5c7896}
+
 /* Faculty names remain readable inline and identifiable as links. */
 .mentor-link { color: var(--blue, #0071e3); text-decoration: none; text-underline-offset: .16em; }
 .mentor-link:hover, .mentor-link:focus-visible { text-decoration: underline; }
