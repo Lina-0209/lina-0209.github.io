@@ -14,14 +14,14 @@
   <link rel="icon" href="assets/favicon.svg?v=2" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/avatar.css">
-  <link rel="stylesheet" href="assets/home.css">
+  <link rel="stylesheet" href="assets/home.css?v=2">
   <script>
     try {
       if (localStorage.getItem('nan-theme') === 'dark') document.documentElement.dataset.theme = 'dark';
     } catch {}
     document.documentElement.classList.add('js');
   </script>
-  <script src="assets/site.js?v=80" defer></script>
+  <script src="assets/site.js?v=81" defer></script>
   <script src="assets/interactions.js?v=79" defer></script>
   <script src="assets/showcase.js?v=21" defer></script>
   <script src="assets/avatar-wave.js" defer></script>
@@ -58,17 +58,21 @@
   </header>
   <main id="main">
     <section class="hero" id="about" aria-labelledby="name">
-      <span class="sunset" aria-hidden="true"></span>
       <div class="page-width hero-grid">
         <div class="hero-stage">
           <h1 id="name">Nan Li <span lang="zh-Hans">李楠</span></h1>
           <p class="research-line">Human-Centered AI <span>·</span> Embodied Intelligence</p>
         </div>
-        <div class="profile-portrait"><img src="assets/portrait.webp" width="1240" height="824" alt="Nan Li" fetchpriority="high"></div>
+        <div class="hero-art">
+          <div class="profile-portrait"><img src="assets/portrait.webp" width="1240" height="824" alt="Nan Li" fetchpriority="high"></div>
+          <a href="#robotic-guidance" class="guide-link" aria-label="Explore my research on robotic guide dogs">
+            <img src="assets/guidance.svg" width="520" height="285" alt="">
+          </a>
+        </div>
         <div class="hero-copy">
           <p>I’m an MPhil student in Artificial Intelligence at <a class="school-link" href="https://www.hkust-gz.edu.cn/" target="_blank" rel="noopener noreferrer">The Hong Kong University of Science and Technology (Guangzhou)</a> and a member of <a class="school-link" href="https://www.di2lab.net/" target="_blank" rel="noopener noreferrer">Di² Lab</a>. I’m supervised by Prof. <a class="mentor-link" href="https://facultyprofiles.hkust-gz.edu.cn/faculty-personal-page?id=401" target="_blank" rel="noopener noreferrer">Yutao Yue</a> and co-supervised by Prof. <a class="mentor-link" href="https://personal.hkust-gz.edu.cn/bojuncheng/index.html" target="_blank" rel="noopener noreferrer">Bojun Cheng</a>. Dr. <a class="mentor-link" href="https://facultyprofiles.hkust-gz.edu.cn/faculty-personal-page?id=422" target="_blank" rel="noopener noreferrer">Ke Xue</a> supervises my Red Bird project.</p>
-          <p>I co-founded <strong>AI4S</strong>, a group of twelve researchers working on assistive AI for blind and low-vision people. My work spans <a href="#pave">egocentric visual question answering</a> and <a href="#robotic-guidance">robotic guide dogs</a>.</p>
-          <p>I’m also a visiting student at Shenzhen University, where I study optical and neuromorphic computing with Prof. <a class="mentor-link" href="https://cpoe.szu.edu.cn/en/szxq.jsp?dm=zhanghan_1en&amp;id=1779754232620453889&amp;language=1&amp;urltype=tp.TpTeacherDetail&amp;wbtreeid=1119" target="_blank" rel="noopener noreferrer">Han Zhang</a>.</p>
+          <p>I co-founded <strong>AI4S</strong>, a group of twelve researchers working on assistive AI for blind and low-vision people. I study <a href="#pave">egocentric visual question answering</a> and how <a href="#robotic-guidance">robotic guide dogs</a> can adapt to a person’s walking pace.</p>
+          <p>I’m also a visiting student at Shenzhen University, where I study <a href="#optical-attention">optical and neuromorphic computing</a> with Prof. <a class="mentor-link" href="https://cpoe.szu.edu.cn/en/szxq.jsp?dm=zhanghan_1en&amp;id=1779754232620453889&amp;language=1&amp;urltype=tp.TpTeacherDetail&amp;wbtreeid=1119" target="_blank" rel="noopener noreferrer">Han Zhang</a>.</p>
           <p class="opportunity"><span aria-hidden="true"></span>Seeking PhD opportunities for Fall 2027.</p>
           <div class="profile-contact">
           <div class="profile-email-row">
@@ -118,6 +122,53 @@
             <p class="project-description">PAVE aligns egocentric VLM responses with BLV users’ needs through preference-informed supervision, question-conditioned response policies, and correctness–quality-aware post-training.</p>
             <details class="paper-abstract"><summary>Abstract</summary><div class="detail-body"><p class="project-keywords"><span class="keywords-label">Keywords:</span> <span>Egocentric VideoQA; BLV Assistance; Preference Alignment; Reward-Based Post-Training</span></p><p>Egocentric video question answering enables blind and low-vision (BLV) users to query their immediate surroundings through natural language. However, existing benchmarks and models primarily optimize for semantic agreement with reference answers, reducing visual assistance to a purely factual matching task. In real-world scenarios, a factually correct response remains practically unhelpful if it lacks the spatial orientation, actionable detail, or conciseness required by the immediate task of the user. Drawing upon real BLV egocentric videos and authentic user queries from EgoBlind, we construct the PA-EgoQA, a preference-aligned dataset that reconstructs reference answers according to empirical BLV communication criteria. Based on this dataset, we introduce Preference-Aligned Visual Egocentric Learning (PAVE), a unified learning and inference framework that couples structured answer-policy fine-tuning with deterministic question-conditioned routing to adapt response formulation directly to the surface form of the query at inference time. We further align the model via FILTER-GRPO, which pairs a hierarchical correctness-quality reward with contrast-based candidate-group filtering to extract learning signals from both factual accuracy contrasts and fine-grained quality variations among correct answers. Extensive experiments across three vision-language backbones demonstrate consistent improvements in factual accuracy alongside substantial gains in assistive response quality. These results establish a concrete paradigm for translating human-centered response requirements into egocentric supervision, generation policies, and post-training objectives.</p></div></details>
           </div>
+          <div class="pave-example" data-target="mug" role="group" aria-label="Illustrative example of visual question answering">
+            <svg class="desk" role="img" aria-label="A notebook on the left of a desk, a mug on the right, and a pen below the mug." xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 282" stroke-linejoin="round" stroke-linecap="round">
+            <defs>
+            <pattern id="ruled" width="25" height="12" patternUnits="userSpaceOnUse"><path d="M0 5H25" stroke="#a9b0b1" opacity=".45"/></pattern>
+            </defs>
+            <rect width="440" height="282" fill="#f7e5cd"/>
+            <path d="M140 0H440V76L0 256V111Z" fill="#fff7dc"/>
+            <path d="M0 195 387 0H417L0 222ZM278 282 440 211V189L240 282ZM87 0 0 40V0Z" fill="#be825a" opacity=".12"/>
+            <g transform="translate(40 104) rotate(-12)">
+            <rect x="8" y="14" width="164" height="160" rx="7" fill="#7e5231" opacity=".21"/>
+            <rect width="164" height="160" rx="7" fill="#214e50"/>
+            <rect x="3" y="-3" width="157" height="155" rx="4" fill="#d9ceb0"/>
+            <path d="M4 0H151Q157 0 157 7V147H4Z" fill="#fffdf2"/>
+            <path d="M22 18H140V130H22Z" fill="url(#ruled)"/>
+            <path d="M38 0V147" stroke="#e2a48d" fill="none"/>
+            <g fill="none" stroke="#4b6c74" stroke-width="2.2"><path d="M48 40q13-8 23-1t18-2l22 0m-66 13h30m10 0h39m-77 12h60m-60 12h27"/><circle cx="61" cy="109" r="10"/><circle cx="120" cy="104" r="7"/><path d="m72 109 38-4-7-4m7 4-7 6"/></g>
+            <path d="M10 6V145" stroke="#215252" stroke-width="10" stroke-dasharray="4 8"/>
+            </g>
+            <g transform="translate(290 142)">
+            <ellipse cy="20" rx="72" ry="61" fill="#b8744b" opacity=".26"/>
+            <ellipse fill="#fff8e8" rx="66" ry="58"/>
+            <path d="M43-5Q79-16 70 16Q66 28 42 22" fill="none" stroke="#bb5130" stroke-width="12"/>
+            <ellipse cy="7" rx="49" ry="46" fill="#af4829"/>
+            <ellipse cy="-2" rx="49" ry="46" fill="#d96940"/>
+            <ellipse cy="-4" rx="43" ry="40" fill="#fbe1ba"/>
+            <ellipse cy="-1" rx="40" ry="36" fill="#562e21"/>
+            <path d="M-27-12Q-18-27 2-24" fill="none" stroke="#bc7d4b" stroke-width="4"/>
+            </g>
+            <g transform="translate(370 -8) rotate(26)" fill="#47775b"><circle r="52" fill="#bf8b69"/><circle r="46" fill="#604937"/><path d="M0 0Q-12 74-103 60Q-79-7 0 0M0 0Q86 96 82 10Q19-24 0 0M0 0Q19 48 0 95Q-46 60 0 0" /><path d="M-96 56 0 0M0 0 73 38M0 0V86" stroke="#8eb486" fill="none" stroke-width="2"/></g>
+            <path d="m196 268 86-44 9 1-5 8-86 44Z" fill="#174552"/>
+            <path d="m197 269 9-5 4 9-9 4Z" fill="#de9041"/>
+            <g stroke="#fff" fill="none" stroke-width="3"><path d="M18 43V18H43M397 18H422V43M18 239V264H43M397 264H422V239"/></g>
+            <g id="mug" fill="none" stroke="#fff" stroke-width="2.6"><rect x="222" y="76" width="151" height="130" rx="5"/><rect x="222" y="51" width="57" height="25" rx="4" fill="#9d4021" stroke="none"/><text x="250" y="68" font-family="DM Sans, sans-serif" text-anchor="middle" font-weight="600" font-size="14" fill="#fff" stroke="none">Mug</text></g>
+            <g id="book" fill="none" stroke="#fff" stroke-width="2.6"><rect x="36" y="63" width="203" height="207" rx="6"/><rect x="36" y="38" width="94" height="25" rx="4" fill="#9d4021" stroke="none"/><text x="83" y="55" font-family="DM Sans, sans-serif" text-anchor="middle" font-weight="600" font-size="14" fill="#fff" stroke="none">Notebook</text></g>
+            <g id="pen" fill="none" stroke="#fff" stroke-width="2.6"><rect x="189" y="219" width="109" height="60" rx="5"/><rect x="189" y="194" width="57" height="25" rx="4" fill="#9d4021" stroke="none"/><text x="217" y="211" font-family="DM Sans, sans-serif" text-anchor="middle" font-weight="600" font-size="14" fill="#fff" stroke="none">Pen</text></g>
+            </svg>
+            <div class="example-copy">
+              <h4>What’s on the desk?</h4>
+              <p class="example-note">Illustrative example with scripted answers</p>
+              <div class="questions" role="group" aria-label="Choose a question">
+                <button type="button" aria-pressed="true" data-object="mug" data-answer="To the right of the notebook, with the handle facing right.">Where is the mug?</button>
+                <button type="button" aria-pressed="false" data-object="book" data-answer="On the left side of the desk, next to the mug.">Where is the notebook?</button>
+                <button type="button" aria-pressed="false" data-object="pen" data-answer="Just below the mug, near the bottom edge of the desk.">Where is the pen?</button>
+              </div>
+              <p class="example-answer" aria-live="polite" aria-atomic="true">To the right of the notebook, with the handle facing right.</p>
+            </div>
+          </div>
         </article>
         <article id="reroute" class="project reveal" data-showcase-index="02" data-research="reliability">
           <div class="project-visual"><a class="figure-link" href="assets/reroute-paper.png?v=26" data-figure data-caption-en="ReRoute · Overview &amp; analysis" aria-label="Enlarge REROUTE figure"><img src="assets/thumbs/reroute-paper.webp" width="1832" height="1126" loading="lazy" alt="Overview of One Direction, Many Routes: token-level dynamic routes, a shared perturbation direction, mathematical interpretation, and coupled representation damage and routing amplification."><span class="figure-zoom" aria-hidden="true">↗</span></a><div class="visual-caption"><span>ReRoute · Overview &amp; analysis</span><span class="figure-hint">Click to enlarge</span></div></div>
@@ -151,7 +202,7 @@
         </article>
         <article id="photonic-nlpu" class="project reveal" data-showcase-index="04" data-research="reliability">
           <span id="logic-snn" aria-hidden="true" style="position:absolute;top:0;left:0"></span>
-          <div class="project-visual"><a class="figure-link" href="assets/logic-snn-mnist-method.svg?v=36" data-figure data-caption-en="Logic-SNN · MNIST architecture" aria-label="Enlarge Logic-SNN figure"><img src="assets/logic-snn-mnist-method.svg?v=36" width="2260" height="1550" loading="lazy" alt="Logic-SNN MNIST method: convolutional and dense logic layers with gain and LIF neurons, logic synapses, temporal state, soft training and hard Boolean-gate inference."><span class="figure-zoom" aria-hidden="true">↗</span></a><div class="visual-caption"><span>Logic-SNN · MNIST architecture</span><span class="figure-hint">Click to enlarge</span></div></div>
+          <div class="project-visual optical"><a class="figure-link" href="assets/logic-snn-mnist-method.svg?v=36" data-figure data-caption-en="Logic-SNN · MNIST architecture" aria-label="Enlarge Logic-SNN figure"><img src="assets/logic-snn-mnist-method.svg?v=36" width="2260" height="1550" loading="lazy" alt="Logic-SNN MNIST method: convolutional and dense logic layers with gain and LIF neurons, logic synapses, temporal state, soft training and hard Boolean-gate inference."><span class="figure-zoom" aria-hidden="true">↗</span></a><div class="visual-caption"><span>Logic-SNN · MNIST architecture</span><span class="figure-hint">Click to enlarge</span></div></div>
           <div class="project-copy">
             <h3>All-Optical Neuromorphic Logic Processing Units and Large Model Inference Using Monolithic Black Phosphorus</h3>
             <p class="authors">Huide Wang, Yi Liu, Wenkai Wang, Ziqian Wang, Yihan Zhu, Yanqi Ge, Songrui Wei, Bowen Du, Meng Qiu, <strong>Nan Li</strong>, et al.</p>
@@ -168,7 +219,7 @@
       <div class="section-heading reveal"><div><h2 id="experience-title">Research Experience</h2></div></div>
       <div class="project-list">
         <article id="robotic-guidance" class="project reveal">
-          <div class="project-mark navigation-mark" aria-hidden="true"><span>AI4S</span><small>Human–Robot Collaboration</small></div>
+          <div class="project-mark navigation-mark" aria-hidden="true"><img src="assets/guidance.svg" width="520" height="285" alt="" loading="lazy"><small>AI4S · Human–Robot Collaboration</small></div>
           <div class="project-copy">
             <div class="project-meta"><span class="project-kind">Ongoing research</span><span class="plain-status">Nov. 2026 — Present · HKUST (GZ)</span></div>
             <h3>Human–Robot Collaborative Navigation for Robotic Guide Dogs</h3>
@@ -188,7 +239,7 @@
           </div>
         </article>
         <article id="logic-language-modeling" class="project reveal">
-          <div class="project-visual"><a class="figure-link" href="assets/gategru-conversion-pipeline.svg?v=67" data-figure data-figure-group="gategru" data-caption-en="RecurBool · Quantization, logic compilation, and recurrent state feedback" aria-label="Enlarge RecurBool conversion pipeline"><img src="assets/gategru-conversion-pipeline.svg?v=67" width="2200" height="1710" loading="lazy" alt="RecurBool pipeline from a pretrained GRU through training-data calibration and Boolean logic compilation to recurrent execution."><span class="figure-zoom" aria-hidden="true">↗</span></a><div hidden><a class="figure-link" href="assets/gategru-five-bit-network.svg?v=67" data-figure data-figure-group="gategru" data-caption-en="RecurBool · Five-bit encoded recurrent network" aria-label="Enlarge RecurBool five-bit network"><img src="assets/gategru-five-bit-network.svg?v=67" width="2280" height="1130" loading="lazy" alt="RecurBool reset and update gates, candidate generation, state mixing, and output readout."></a></div><div class="visual-caption"><span>RecurBool · View pipeline &amp; network</span><span class="figure-hint">Click to enlarge</span></div></div>
+          <div class="project-visual optical"><a class="figure-link" href="assets/gategru-conversion-pipeline.svg?v=67" data-figure data-figure-group="gategru" data-caption-en="RecurBool · Quantization, logic compilation, and recurrent state feedback" aria-label="Enlarge RecurBool conversion pipeline"><img src="assets/gategru-conversion-pipeline.svg?v=67" width="2200" height="1710" loading="lazy" alt="RecurBool pipeline from a pretrained GRU through training-data calibration and Boolean logic compilation to recurrent execution."><span class="figure-zoom" aria-hidden="true">↗</span></a><div hidden><a class="figure-link" href="assets/gategru-five-bit-network.svg?v=67" data-figure data-figure-group="gategru" data-caption-en="RecurBool · Five-bit encoded recurrent network" aria-label="Enlarge RecurBool five-bit network"><img src="assets/gategru-five-bit-network.svg?v=67" width="2280" height="1130" loading="lazy" alt="RecurBool reset and update gates, candidate generation, state mixing, and output readout."></a></div><div class="visual-caption"><span>RecurBool · View pipeline &amp; network</span><span class="figure-hint">Click to enlarge</span></div></div>
           <div class="project-copy"><div class="project-meta"><span class="project-kind">Research project</span><span class="plain-status">2026 — Present · HKUST (GZ) / SZU</span></div>
             <h3 class="long-title">RecurBool: Boolean Circuit Compilation Toward Photonic Recurrent Computing</h3>
             <p class="project-description">Compiling recurrent language models into fixed Boolean circuits as a verifiable foundation for future photonic recurrent computing.</p>
@@ -196,7 +247,7 @@
           </div>
         </article>
         <article class="project reveal" id="optical-attention" data-showcase-index="03">
-          <div class="project-visual"><a class="figure-link" href="assets/optical-attention-framework.svg" data-figure data-caption-en="Optical attention · Proposed architecture" aria-label="Enlarge optical attention figure"><img src="assets/thumbs/optical-attention.webp" width="2720" height="1620" loading="lazy" alt="Proposed carrier-mediated all-optical channel attention architecture for diffractive neural computing using broad-area VCSOA cross-gain modulation."><span class="figure-zoom" aria-hidden="true">↗</span></a><div class="visual-caption"><span>Optical attention · Proposed architecture</span><span class="figure-hint">Click to enlarge</span></div></div>
+          <div class="project-visual optical"><a class="figure-link" href="assets/optical-attention-framework.svg" data-figure data-caption-en="Optical attention · Proposed architecture" aria-label="Enlarge optical attention figure"><img src="assets/thumbs/optical-attention.webp" width="2720" height="1620" loading="lazy" alt="Proposed carrier-mediated all-optical channel attention architecture for diffractive neural computing using broad-area VCSOA cross-gain modulation."><span class="figure-zoom" aria-hidden="true">↗</span></a><div class="visual-caption"><span>Optical attention · Proposed architecture</span><span class="figure-hint">Click to enlarge</span></div></div>
           <div class="project-copy"><div class="project-meta"><span class="project-kind">Research proposal</span><span class="plain-status">Architecture proposal & feasibility study</span></div>
             <h3 class="long-title">Carrier-Mediated All-Optical Channel Attention for Diffractive Neural Computing</h3><p class="project-subtitle">Input-adaptive optical feature recalibration</p>
             <p class="project-description">Investigating input-adaptive optical feature recalibration through diffractive computation and VCSOA cross-gain modulation. I conceived the architecture and developed its preliminary feasibility plan.</p>
