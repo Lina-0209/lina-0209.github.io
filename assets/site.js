@@ -1,11 +1,26 @@
 (() => {
   const root = document.documentElement;
   const theme = document.getElementById('theme');
+  const contrast = document.getElementById('contrast');
+  const systemContrast = matchMedia('(prefers-contrast: more)');
   function updateTheme() {
     const dark = root.dataset.theme === 'dark';
     theme.setAttribute('aria-pressed', String(dark));
-    document.querySelector('meta[name=theme-color]').content = dark ? '#101c2b' : '#ffffff';
+    const high = root.dataset.contrast === 'more';
+    contrast.setAttribute('aria-pressed', String(high));
+    document.querySelector('meta[name=theme-color]').content = dark ? (high ? '#000000' : '#101c2b') : '#ffffff';
   }
+  contrast.addEventListener('click', () => {
+    contrastPreference = root.dataset.contrast === 'more' ? 'normal' : 'more';
+    root.dataset.contrast = contrastPreference;
+    try { localStorage.setItem('nan-contrast', contrastPreference); } catch {}
+    updateTheme();
+  });
+  systemContrast.addEventListener?.('change', () => {
+    if (contrastPreference) return;
+    root.dataset.contrast = systemContrast.matches ? 'more' : 'normal';
+    updateTheme();
+  });
   theme.addEventListener('click', () => {
     root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
     try { localStorage.setItem('nan-theme', root.dataset.theme); } catch {}

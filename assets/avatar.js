@@ -58,6 +58,15 @@
     }, 190);
   }
 
+  document.addEventListener('guide:arrived', () => {
+    if (!matchMedia('(min-width:1240px)').matches || companion.hidden) return;
+    // The observer may still have the previous (hidden) frame at this point.
+    visible = companion.getBoundingClientRect().height > 0;
+    welcomed = true;
+    refresh();
+    wave();
+  });
+
   function hideGreeting() {
     clearTimeout(greetingTimer);
     greeting.hidden = true;

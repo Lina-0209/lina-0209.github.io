@@ -41,10 +41,11 @@ nav{gap:clamp(19px,2.5vw,36px);font-weight:550;font-size:.92rem}
 nav a{position:relative;padding:10px 0;color:var(--body)}
 nav a:hover,nav a.current{color:var(--accent);text-decoration:none}
 nav a.current:after{content:'';position:absolute;bottom:3px;left:0;right:0;height:2px;background:currentColor;border-radius:2px}
-#theme,.menu-toggle,.profile-copy,.copy-email{display:none}
-.js #theme{display:grid;place-items:center;width:40px;height:40px;border:1px solid var(--rule);border-radius:50%}
-#theme svg{width:19px}
-#theme:hover,.profile-copy:hover,.copy-email:hover{background:var(--wash)}
+#contrast,#theme,.menu-toggle,.profile-copy,.copy-email{display:none}
+.header-actions{gap:9px}
+.js #contrast,.js #theme{display:grid;place-items:center;width:40px;height:40px;border:1px solid var(--rule);border-radius:50%}
+#contrast svg,#theme svg{width:19px}
+#contrast:hover,#theme:hover,.profile-copy:hover,.copy-email:hover{background:var(--wash)}
 :root:not([data-theme=dark]) #theme .sun,[data-theme=dark] #theme .moon{display:none}
 
 /* The dot grid stays behind the illustration. */
@@ -52,7 +53,12 @@ nav a.current:after{content:'';position:absolute;bottom:3px;left:0;right:0;heigh
 .hero:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(circle,#53889944 .9px,transparent 1.1px) 50% 0/19px 19px;mask-image:linear-gradient(90deg,transparent 46%,black 98%)}
 .hero-grid{display:grid;grid-template-columns:59% 38%;column-gap:3%;padding:44px 0 48px}
 .hero-art{grid-area:1/2/3/3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
-.guide-link{display:block;width:110%;margin-bottom:-15px;border-radius:10px}
+.guide-scene{width:106%;margin-bottom:-12px}
+.guide-link{display:block;border-radius:10px}
+.guide-link canvas{display:block;width:100%;height:auto}
+.guide-controls{display:flex;align-items:center;justify-content:center;gap:12px;color:var(--muted);font-size:.84rem;font-weight:550}
+.guide-controls button{display:flex;gap:6px;align-items:center;justify-content:center;padding:4px 13px;min-height:36px;border:1px solid var(--accent);border-radius:24px;color:var(--accent);font-weight:650;background:var(--panel)}
+.guide-controls button:hover{background:var(--wash)}
 .guide-link img{width:100%;height:auto}
 .hero-stage{grid-area:1/1}
 h1{font-size:clamp(3.5rem,5.5vw,5rem);font-weight:680;letter-spacing:-.055em}
@@ -126,10 +132,15 @@ details[open]>summary:before{content:"−"}
 .detail-body ol{margin:0;padding-left:20px}
 .detail-body p+p,.detail-body li+li,.personal-notes-copy p+p{margin-top:12px}
 .project-keywords{line-height:1.6}
-.background-grid{display:grid;grid-template-columns:2fr 1fr;gap:6%;margin:30px 0}
-.education-item{display:grid;grid-template-columns:123px 1fr;gap:18px}
-.education-item+.education-item{margin-top:25px}
-.education-date{padding-top:3px}
+.background-grid{display:grid;grid-template-columns:2fr 1fr;gap:32px 6%;margin:30px 0}
+.education{list-style:none;margin:0;padding:0;--mark:64px}
+.education-item{display:grid;grid-template-columns:var(--mark) 1fr;gap:20px;position:relative;isolation:isolate}
+.education-item:not(:last-child){padding-bottom:32px}
+.education-item:not(:last-child):before{content:"";position:absolute;inset:0 auto 0 calc(var(--mark)/2 - 1px);width:2px;background:var(--rule);z-index:-1}
+.school-mark{display:grid;place-items:center;background:white;width:var(--mark);height:var(--mark);border-radius:50%;border:1px solid var(--rule);box-shadow:var(--shadow)}
+.school-mark img{width:77%;height:auto}
+.education-date{display:block;font-variant-numeric:tabular-nums;color:var(--accent);font-weight:650;margin-bottom:3px}
+.working-with{background:var(--soft);padding:22px 24px;align-self:start;border-radius:12px}
 .background-grid h3{font-size:1.07rem;margin-bottom:6px}
 .background-grid p+p{margin-top:6px}
 .personal-notes-section{border-top:1px solid var(--rule);padding-block:25px 32px;display:flex;gap:16px;align-items:start;justify-content:space-between}
@@ -175,7 +186,7 @@ html:has(.figure-dialog[open]){overflow:hidden}
   .profile-portrait{grid-area:1/2;margin:0;width:min(144px,91%);border-width:4px;justify-self:center}
   .profile-portrait:before{inset:-11px}
   .profile-portrait:after{width:6px;height:6px;top:6%;left:6%}
-  .guide-link{grid-area:3/1/4/-1;width:min(336px,100%);margin:-12px auto -6px}
+  .guide-scene{grid-area:3/1/4/-1;width:min(365px,100%);margin:-12px auto 12px}
   .hero-copy{grid-column:1/-1}
   .research-line{margin-bottom:0}
   .project h3{font-size:1.13rem}
@@ -207,7 +218,8 @@ html:has(.figure-dialog[open]){overflow:hidden}
   .section-heading{padding-bottom:13px}
   .project{grid-template-columns:100%;gap:16px;padding-block:23px}
   .project-visual,.navigation-mark{width:min(100%,380px);justify-self:center}
-  .education-item{grid-template-columns:1fr;gap:3px}
+  .education{--mark:49px}
+  .education-item{gap:13px}
   .detail-body,.personal-notes-copy{padding:15px}
   .personal-notes-section{display:block;position:relative}
   .personal-notes-section summary{padding-right:100px;min-height:95px;font-size:1.14rem}
@@ -223,7 +235,7 @@ html:has(.figure-dialog[open]){overflow:hidden}
   .figure-link:hover img{transform:scale(1.035)}
 }
 @media print{
-  .site-header,.reading-progress,.avatar-companion,.avatar-restore,.copy-email,.profile-copy,.hero:before{display:none!important}
+  .guide-controls,.site-header,.reading-progress,.avatar-companion,.avatar-restore,.copy-email,.profile-copy,.hero:before{display:none!important}
   .page-width{width:100%}
   .project,.education-item{break-inside:avoid}
   .hero-grid,.works-section,.background-section{padding-block:14px}
@@ -235,3 +247,39 @@ html:has(.figure-dialog[open]){overflow:hidden}
   .optical:after{margin:4px auto 0;width:75%}
 }
 [data-theme=dark] .guide-link img,[data-theme=dark] .navigation-mark img{filter:drop-shadow(0 0 1.6px #a7dfedaa)}
+
+/* Keep text and control boundaries distinct in both palettes. */
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+:where(main,section,article)[tabindex="-1"]:focus{outline:none}
+p a,.text-link,.contact-actions a{text-decoration:underline;text-decoration-thickness:1px;text-decoration-color:color-mix(in srgb,currentColor 62%,transparent)}
+p a:hover,.text-link:hover,.contact-actions a:hover{text-decoration-thickness:2px}
+#contrast[aria-pressed=true]{color:var(--panel);background:var(--ink);border-color:var(--ink)}
+:root[data-contrast=more]{
+  --panel:#fff;--ink:#000;--body:#000;--muted:#171717;--accent:#003779;
+  --green:#003d26;--rule:#343434;--soft:#fff;--wash:#dfeeff;--sky:#fff;--shadow:none;
+}
+:root[data-contrast=more][data-theme=dark]{
+  --panel:#000;--ink:#fff;--body:#fff;--muted:#fff;--accent:#8dffff;
+  --green:#afffcb;--rule:#eee;--soft:#000;--wash:#122c42;--sky:#000;
+}
+[data-contrast=more] a{text-decoration-color:currentColor}
+[data-contrast=more] .hero:before{display:none}
+[data-contrast=more] :is(.working-with,.detail-body,.personal-notes-copy,.figure-close,.figure-gallery-controls button){border:1px solid var(--rule)}
+[data-contrast=more] :is(.themes h3,.profile-contact a,summary,.project h3 a,nav a.current){text-decoration:underline}
+[data-contrast=more] :focus-visible{outline-width:4px}
+@media(forced-colors:active){
+  .hero:before,.js #contrast{display:none}
+  .school-mark{forced-color-adjust:none}
+  .education-item:not(:last-child):before,nav a.current:after{border-left:2px solid CanvasText}
+  :focus-visible{outline:3px solid Highlight}
+  a,summary{text-decoration:underline}
+  button{border:1px solid ButtonText}
+}
+
+/* The desktop companion joins the route only for the duration of playback. */
+.guide-scene.ready img{display:none}
+@media(min-width:1240px){
+  .guide-scene.ready:not(.walking) canvas{display:none}
+  .guide-scene.ready:not(.walking) img{display:block;aspect-ratio:520/240;object-fit:contain}
+  body:has(.guide-scene.walking) .avatar-companion:not(:focus-within){display:none}
+}

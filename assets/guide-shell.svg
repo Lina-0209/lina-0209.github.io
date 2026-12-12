@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -4 230 78" width="690" height="234" fill="none" stroke-linejoin="round" stroke-linecap="round">
+<defs>
+ <linearGradient id="shell" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#afced5"/></linearGradient>
+ <g id="wheel" stroke="#0f3548"><circle r="17" fill="#102f42"/><circle r="13" fill="url(#shell)"/><circle r="8" fill="#1c4860"/><circle r="4.5" fill="#54dbc3" stroke="none"/></g>
+</defs>
+<g stroke="#143749" stroke-width="3.4">
+<path d="M13 17 34 7 171 7 200 15 213 38 188 55 43 58 15 47Z" fill="#567e8f"/>
+<path d="M24 19 43 6H178L199 14 178 24Z" fill="#f5ffff"/>
+<path d="M13 17 165 17Q189 15 194 34L184 53 29 56Q4 56 13 17Z" fill="url(#shell)"/>
+<path d="M52 55 70 65 131 65 147 54" fill="#183d51"/>
+<path d="M61 51H136L144 23H56Z" fill="#faffff" stroke-width="1.6"/>
+<path d="M73 30 69 41M81 30 77 41M89 30 85 41" stroke-width="2.4"/>
+<path d="M108 37H129" stroke="#00aa96" stroke-width="5"/>
+<path d="M77 14 80 2H121L125 14Z" fill="#234960"/>
+<path d="M197 11Q209 6 216 16L225 37Q224 45 211 50L199 42 189 20Z" fill="#203d52"/>
+<path d="M201 21 213 17 219 35 207 39Z" fill="#40d3bb" stroke-width="1.6"/>
+<circle cx="209" cy="26" r="2.6" fill="#fff" stroke-width="1"/>
+</g>
+<use href="#wheel" x="35" y="37"/><use href="#wheel" x="165" y="37"/>
+</svg>
