@@ -1,26 +1,44 @@
 (() => {
-  document.documentElement.lang = "en";
-  try { localStorage.removeItem("nan-li-language"); } catch {}
-  let activeFilter = 'all';
-  function updateCount() {
-    const count = [...document.querySelectorAll('[data-research]')].filter(el => !el.hidden).length;
-    const label = document.querySelector('[data-result-count]');
-    if (label) label.textContent = `${count} ${count === 1 ? 'paper' : 'papers'}`;
+  const root = document.documentElement;
+  const theme = document.getElementById('theme');
+  function updateTheme() {
+    const dark = root.dataset.theme === 'dark';
+    theme.setAttribute('aria-pressed', String(dark));
+    document.querySelector('meta[name=theme-color]').content = dark ? '#101c2b' : '#ffffff';
   }
-  function filterResearch(nextFilter) {
-    activeFilter = nextFilter;
-    document.querySelectorAll('[data-filter]').forEach(b => {
-      const selected = b.dataset.filter === activeFilter;
-      b.classList.toggle('active',selected);
-      b.setAttribute('aria-pressed',String(selected));
+  theme.addEventListener('click', () => {
+    root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    try { localStorage.setItem('nan-theme', root.dataset.theme); } catch {}
+    updateTheme();
+  });
+  updateTheme();
+
+  const links = [...document.querySelectorAll('#site-navigation a')];
+  const sections = links.map(link => document.querySelector(link.hash));
+  let current, pending = false;
+  function syncNav() {
+    pending = false;
+    const index = sections.reduce((last, section, i) =>
+      section.getBoundingClientRect().top <= 125 ? i : last, 0);
+    if (index === current) return;
+    current = index;
+    links.forEach((link, i) => {
+      link.classList.toggle('current', i === current);
+      if (i === current) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
     });
-    document.querySelectorAll('[data-research]').forEach(project => {
-      project.hidden = activeFilter !== 'all' && project.dataset.research !== activeFilter;
-    });
-    updateCount();
   }
-  document.querySelectorAll('[data-filter]').forEach(button => button.addEventListener('click',() => filterResearch(button.dataset.filter)));
-  document.querySelectorAll('[data-interest-filter]').forEach(link => link.addEventListener('click',() => filterResearch(link.dataset.interestFilter)));
+  function scheduleNav() {
+    if (pending) return;
+    pending = true;
+    requestAnimationFrame(syncNav);
+  }
+  window.addEventListener('scroll', scheduleNav, {passive: true});
+  window.addEventListener('resize', scheduleNav);
+  window.addEventListener('pageshow', scheduleNav);
+  if ('ResizeObserver' in window) new ResizeObserver(scheduleNav).observe(document.body);
+  syncNav();
+
   let toastTimer;
   function showToast(message) {
     const toast = document.querySelector('.toast');
@@ -55,29 +73,4 @@
     }
   }));
   updateCopyLabels();
-  const profileContact = document.querySelector('.profile-contact');
-  const companion = document.querySelector('.avatar-companion');
-  if (profileContact && companion && 'IntersectionObserver' in window) {
-    const updateCompanionPosition = () => document.querySelector('[data-avatar]')?.dispatchEvent(new Event('avatar:positionchange'));
-    companion.addEventListener('transitionend',event => {
-      if (event.target === companion && event.propertyName === 'bottom') updateCompanionPosition();
-    });
-    new IntersectionObserver(entries => {
-      const avoidContact = entries.some(entry => entry.isIntersecting);
-      if (companion.classList.contains('avoid-profile-contact') === avoidContact) return;
-      companion.classList.toggle('avoid-profile-contact',avoidContact);
-      requestAnimationFrame(updateCompanionPosition);
-    }).observe(profileContact);
-  }
-  if ('IntersectionObserver' in window) {
-    const observer = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          document.querySelectorAll('nav a').forEach(a => a.classList.toggle('current',a.hash === `#${entry.target.id}`));
-        }
-      });
-    },{rootMargin:'-10% 0px -65% 0px',threshold:0});
-    document.querySelectorAll('main section[id]').forEach(section => observer.observe(section));
-  }
-  updateCount();
 })();

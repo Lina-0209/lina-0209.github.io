@@ -11,5 +11,5 @@
   });
   document.querySelectorAll('#site-navigation a').forEach(link => link.addEventListener('click',closeMenu));
   document.addEventListener('keydown',event => { if (event.key === 'Escape' && menu?.getAttribute('aria-expanded') === 'true') {closeMenu();menu.focus();} });
-  document.addEventListener('click',event => { if (header && !header.contains(event.target)) closeMenu(); });
+  document.addEventListener('click',event => { if (header && (!header.contains(event.target) || event.target.closest("a"))) closeMenu(); });
 })();

@@ -14,8 +14,12 @@ The `.nojekyll` file keeps GitHub Pages from processing these static files with 
 ## Updating
 
 - `index.html`: English content and page structure.
-- `assets/site.js`: page interactions and email copying.
-- `assets/compact.css`: compact responsive layout.
+- `assets/site.js`: theme preference, section navigation, and email copying.
+- `assets/home.css` and `assets/hills.svg`: responsive layout, light and dark themes, and landscape.
+- `assets/avatar.css` and `assets/avatar*.js`: interactive character.
+- `assets/showcase.js`: mobile menu.
+- `assets/fonts/`: local fonts and corresponding OFL licenses. The Ma Shan Zheng subset covers 李楠.
+- `assets/thumbs/`: small WebP previews. Each gallery link points to the original figure.
 - `assets/interactions.js`: image galleries.
 
 For a local preview, run `python3 -m http.server 8000` in this directory and open http://localhost:8000/.
