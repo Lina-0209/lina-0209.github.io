@@ -1,12 +1,70 @@
-.avatar-button{border:0;background:transparent;display:block;width:100%;height:100%;padding:0;border-radius:18px;transform-origin:50% 90%;animation:avatar-breathe 4s ease-in-out infinite}
-.avatar-button:hover{filter:drop-shadow(0 3px 3px #49392d20)}
-.avatar-sprite{display:block;width:100%;height:100%;background-image:url('nan-li-avatar-sprite.png');background-size:200% 200%;background-position:0 0;background-repeat:no-repeat}
-.avatar-greeting{position:absolute;right:27px;bottom:calc(100% - 8px);max-width:230px;width:max-content;padding:10px 14px;border:1px solid #d0c2a6;border-radius:12px 12px 2px 12px;background:var(--panel);box-shadow:var(--shadow);font-size:11px;line-height:1.7;color:var(--body);pointer-events:none}
-.avatar-dismiss{position:absolute;right:5px;top:8px;width:22px;height:22px;padding:0;display:grid;place-items:center;border:1px solid #d6cab4;border-radius:50%;background:#fffdf5;font:16px/1 var(--sans);color:var(--muted);opacity:0;transition:opacity .2s;z-index:1}
-.avatar-companion:hover .avatar-dismiss,.avatar-companion:focus-within .avatar-dismiss{opacity:1}
-@keyframes avatar-breathe{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-3px) scale(1.008)}}
+/* Occupy the outer margin only where the avatar fits beside the page. */
+.avatar-companion,.avatar-restore{
+  position:fixed;right:clamp(0px,calc(50vw - 688px),22px);bottom:max(18px,env(safe-area-inset-bottom));
+  z-index:35;flex:none;
+}
+.avatar-companion{width:clamp(82px,calc(50vw - 539px),148px);aspect-ratio:1;isolation:isolate}
+.avatar-companion::before{
+  content:"";position:absolute;inset:89% 22% -4%;border-radius:50%;z-index:-1;
+  background:radial-gradient(ellipse,#14696544,transparent 70%);
+}
+.avatar-companion::after{
+  content:"";position:absolute;inset:15% 8% 4%;border-radius:50%;z-index:-1;
+  background:radial-gradient(ellipse,#27baa623,transparent 72%);opacity:0;transition:opacity .25s;
+}
+.avatar-companion:is(:hover,:focus-within,.saying-hi)::after{opacity:1}
+.avatar-button{display:block;width:100%;height:100%;border-radius:40%;cursor:pointer}
+.avatar-greeting{
+  position:absolute;right:15%;bottom:calc(100% + 12px);width:max-content;max-width:min(212px,70vw);
+  color:var(--ink);background:var(--panel);border:1px solid var(--rule);box-shadow:var(--shadow);
+  padding:11px 15px;border-radius:18px 18px 5px;font-size:.88rem;line-height:1.45;pointer-events:none;
+}
+.avatar-greeting::after{
+  content:"";position:absolute;bottom:-6px;right:19px;width:10px;height:10px;transform:rotate(45deg);
+  background:inherit;border:solid var(--rule);border-width:0 1px 1px 0;
+}
+.avatar-dismiss,.avatar-restore{
+  display:grid;place-items:center;border:1px solid var(--rule);border-radius:50%;
+  color:var(--muted);background:var(--panel);width:32px;height:32px;line-height:1;
+}
+.avatar-dismiss{position:absolute;top:-3px;right:0;z-index:2;font-size:20px}
+.avatar-restore{width:40px;height:40px;right:16px}
+.avatar-dismiss:hover,.avatar-restore:hover{color:var(--accent);background:var(--wash)}
+@media(hover:hover) and (pointer:fine){
+  .avatar-dismiss{opacity:0;transition:opacity .18s}
+  .avatar-companion:is(:hover,:focus-within) .avatar-dismiss{opacity:1}
+}
+@media(max-width:1239px){
+  .avatar-companion,.avatar-restore{position:relative;right:auto;bottom:auto;z-index:2}
+  .avatar-companion{width:110px}
+  .avatar-restore{margin-top:17px}
+}
+@media(max-width:660px){
+  .avatar-companion,.avatar-restore{position:absolute;right:-4px;top:24px}
+  .avatar-companion{width:98px}
+  .avatar-greeting{right:7px;max-width:calc(100vw - 56px)}
+}
+.hello-stars{position:absolute;inset:0;pointer-events:none;z-index:1}
+.hello-stars::before,.hello-stars::after{
+  content:"";position:absolute;top:24%;left:9%;width:12%;aspect-ratio:1;opacity:0;
+  clip-path:polygon(50% 0,63% 36%,100% 50%,63% 63%,50% 100%,37% 63%,0 50%,37% 36%);
+  background:#14ac9d;
+}
+.hello-stars::after{top:10%;left:21%;width:8%;background:#e9a046}
+@media(prefers-reduced-motion:no-preference){
+  .saying-hi .hello-stars::before{animation:glint 1.6s .23s ease both}
+  .saying-hi .hello-stars::after{animation:glint 1.6s .4s ease both}
+  .avatar-greeting{animation:hello .22s ease-out}
+  .avatar-button.is-waving :is(.avatar-sprite,.avatar-wave-canvas){
+    transform-origin:50% 95%;animation:lean 2.1s ease-in-out both;
+  }
+}
+@keyframes lean{0%,100%{transform:none}27%{transform:rotate(-2.3deg) translateY(-1.5%)}62%{transform:rotate(-1deg) translateY(-.5%)}}
+@keyframes glint{0%,100%{transform:scale(.4);opacity:0}26%,62%{transform:scale(1);opacity:1}}
+@keyframes hello{from{transform:translateY(4px);opacity:0}}
+
 .avatar-button{position:relative;--head-x:0px;--head-y:0px;--head-yaw:0deg;--head-pitch:0deg;--head-roll:0deg;--eye-x:0px;--eye-y:0px}
-.avatar-sprite{visibility:hidden;background-position:5.9809% 2.0734%}
+.avatar-sprite{display:block;width:100%;height:100%;background-image:url('nan-li-avatar-sprite.png');background-size:200% 200%;background-repeat:no-repeat;visibility:hidden;background-position:5.9809% 2.0734%}
 .avatar-scene,.avatar-scene span{position:absolute;inset:0;display:block;pointer-events:none}
 .avatar-scene{isolation:isolate}
 .avatar-head-image,.avatar-body,.avatar-iris-source{background-image:url('nan-li-avatar-sprite.png');background-size:200% 200%;background-position:5.9809% 2.0734%;background-repeat:no-repeat;mask-size:100% 100%;mask-repeat:no-repeat;-webkit-mask-size:100% 100%;-webkit-mask-repeat:no-repeat}

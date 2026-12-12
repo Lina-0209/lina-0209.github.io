@@ -14,10 +14,10 @@ The `.nojekyll` file keeps GitHub Pages from processing these static files with 
 ## Updating
 
 - `index.html`: English content and page structure.
-- `assets/site.js`: theme preference, navigation, email copying and the scripted PAVE example.
+- `assets/site.js`: theme preference, navigation, and email copying.
 - `assets/home.css`: responsive layout and light and dark themes.
 - `assets/guidance.svg` and `assets/optics.svg`: guide dog illustration with a reduced-motion fallback and optical wave accents.
-- `assets/avatar.css` and `assets/avatar*.js`: interactive character.
+- `assets/avatar.css` and `assets/avatar*.js`: interactive character. It waves once on entry, respects reduced motion and remembers dismissal in the current tab.
 - `assets/showcase.js`: mobile menu.
 - `assets/fonts/`: local fonts and corresponding OFL licenses. The Ma Shan Zheng subset covers 李楠.
 - `assets/thumbs/`: small WebP previews. Each gallery link points to the original figure.

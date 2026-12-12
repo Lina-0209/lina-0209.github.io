@@ -20,7 +20,7 @@ a:hover{text-decoration:underline}
 button{padding:0;border:0;background:none;color:inherit;font:inherit;cursor:pointer}
 button,summary,a{touch-action:manipulation}
 :focus-visible{outline:3px solid var(--accent);outline-offset:4px}
-svg:not(.wordmark svg,.desk){display:block;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+svg:not(.wordmark svg){display:block;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 img{display:block;max-width:100%}
 [hidden]{display:none!important}
 h1,h2,h3,strong{color:var(--ink)}
@@ -141,9 +141,6 @@ details[open]>summary:before{content:"−"}
 .contact-actions a{font-weight:620;overflow-wrap:anywhere}
 .js .copy-email{display:block;padding:6px 14px;border:1px solid var(--rule);background:var(--panel);border-radius:6px;font-size:.85rem}
 .site-footer{display:flex;gap:12px;justify-content:space-between;padding-block:24px;color:var(--muted);font-size:.82rem}
-.avatar-companion{position:fixed;right:6px;bottom:14px;z-index:35;width:108px;height:108px;isolation:isolate;flex:none}
-.avatar-dismiss{background:var(--panel);border-color:var(--rule);color:var(--muted);width:26px;height:26px;right:0;top:0}
-.avatar-greeting{border-color:var(--rule);font-size:.84rem}
 .toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--panel);padding:10px 16px;border-radius:7px;z-index:50}
 .figure-dialog{margin:auto;border:0;max-width:96vw;max-height:94dvh;padding:0;border-radius:12px;background:var(--panel);color:var(--ink)}
 .figure-dialog::backdrop{background:#06192ddb}
@@ -154,10 +151,6 @@ html:has(.figure-dialog[open]){overflow:hidden}
 .figure-close,.figure-gallery-controls button{width:40px;height:40px;border-radius:50%;background:var(--soft);font-size:1.4rem}
 .figure-close{position:absolute;top:4px;right:5px}
 .figure-gallery-controls{display:flex;gap:16px;align-items:center;justify-content:center;margin-top:8px}
-@media(max-width:1320px){
-  .avatar-companion{position:relative;right:auto;bottom:auto;width:88px;height:88px;z-index:1}
-  .avatar-dismiss{opacity:1}
-}
 @media(max-width:1000px){
   .header-inner{gap:20px}
   nav{font-size:.86rem;gap:17px}
@@ -217,9 +210,8 @@ html:has(.figure-dialog[open]){overflow:hidden}
   .education-item{grid-template-columns:1fr;gap:3px}
   .detail-body,.personal-notes-copy{padding:15px}
   .personal-notes-section{display:block;position:relative}
-  .personal-notes-section summary{padding-right:81px;min-height:80px;font-size:1.14rem}
+  .personal-notes-section summary{padding-right:100px;min-height:95px;font-size:1.14rem}
   .personal-notes-section h2{font-size:1.35rem}
-  .avatar-companion{position:absolute;top:24px;right:-6px}
   .contact-section{padding-block:32px}
   .contact-section p{max-width:none}
   .figure-dialog img{max-width:85vw}
@@ -230,9 +222,8 @@ html:has(.figure-dialog[open]){overflow:hidden}
   .themes a:hover svg{transform:translateY(-3px)}
   .figure-link:hover img{transform:scale(1.035)}
 }
-@media(prefers-reduced-motion:reduce){.avatar-button{animation:none}}
 @media print{
-  .site-header,.reading-progress,.avatar-companion,.copy-email,.profile-copy,.hero:before{display:none!important}
+  .site-header,.reading-progress,.avatar-companion,.avatar-restore,.copy-email,.profile-copy,.hero:before{display:none!important}
   .page-width{width:100%}
   .project,.education-item{break-inside:avoid}
   .hero-grid,.works-section,.background-section{padding-block:14px}
@@ -240,39 +231,7 @@ html:has(.figure-dialog[open]){overflow:hidden}
 [data-theme=dark] .social-icon-link img{filter:invert(1)}
 @media(max-width:360px){.profile-contact{font-size:.8rem}.header-inner{gap:12px}}
 
-/* This example is a scripted illustration, independent of the paper figures. */
-.pave-example{
-  --rust:#96411e;--cream:#fff9f1;--edge:#ebdac6;
-  grid-column:1/-1;display:grid;grid-template-columns:27% minmax(0,1fr);gap:inherit;
-  align-items:center;border-radius:14px;border:1px solid var(--edge);background:var(--cream);
-  margin-top:-12px;overflow:hidden
-}
-[data-theme=dark] .pave-example{--rust:#ffb385;--cream:#28222a;--edge:#544342}
-.desk{width:100%;display:block}
-.desk :is(#mug,#book,#pen){display:none;filter:drop-shadow(0 1px 2px #3c1d13aa)}
-[data-target="mug"] #mug,[data-target="book"] #book,[data-target="pen"] #pen{display:block}
-.example-copy{padding:15px 18px 15px 0}
-.example-copy h4{color:var(--ink);font-size:1.12rem;letter-spacing:-.02em}
-.example-note{font-size:.82rem;color:var(--muted)}
-.questions{margin:12px 0 9px;display:flex;flex-wrap:wrap;gap:7px}
-.questions button{font-size:.85rem;font-weight:600;border-radius:24px;border:1px solid var(--edge);padding:8px 14px}
-.questions button:hover{border-color:var(--rust)}
-.questions [aria-pressed=true]{color:var(--cream);background:var(--rust);border-color:var(--rust)}
-.example-answer{font-weight:550;color:var(--ink)}
-.pave-example:not(.interactive) button[aria-pressed=false]{display:none}
-@media(max-width:900px) and (min-width:661px){
-  .pave-example{grid-template-columns:33% 1fr}
-  .questions button{padding:6px 10px}
-}
 @media(max-width:660px){
-  .pave-example{grid-template-columns:100%;gap:0;margin:0 auto;max-width:380px}
-  .example-copy{padding:16px}
-  .questions button{padding:8px 11px}
-  .example-answer{min-height:3.3em}
   .optical:after{margin:4px auto 0;width:75%}
-}
-@media(max-width:480px){
-  .questions{flex-direction:column;gap:9px}
-  .questions button{min-height:44px}
 }
 [data-theme=dark] .guide-link img,[data-theme=dark] .navigation-mark img{filter:drop-shadow(0 0 1.6px #a7dfedaa)}

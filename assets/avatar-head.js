@@ -42,6 +42,7 @@
     precision mediump float;
     uniform sampler2D uTexture;
     uniform vec2 uEye;
+    uniform float uBlink;
     varying vec2 vSource;
 
     vec4 portrait(vec2 p) {
@@ -50,30 +51,31 @@
 
     vec3 eyeColor(vec3 original, vec2 center) {
       vec2 p = vSource - center;
-      float windowDistance = length(p / vec2(18.0, 19.0));
-      float eyeWindow = 1.0 - smoothstep(0.89, 1.0, windowDistance);
-      vec2 displacement = uEye * vec2(9.0, 6.0);
-      float movement = smoothstep(0.03, 0.65, length(displacement));
-      if (eyeWindow < 0.001 || movement < 0.001) return original;
-
-      // Keep the eyelid and the white-of-eye window fixed on the face. Only
-      // the iris sampling moves, with slight foreshortening near its extremes.
-      vec2 compression = vec2(1.0 - 0.09 * abs(uEye.x),
-                              1.0 - 0.05 * abs(uEye.y));
-      vec2 shifted = (p - displacement) / compression;
-      float oldIris = 1.0 - smoothstep(0.91, 1.0,
-        length(p / vec2(14.5, 15.0)));
-      float newIris = 1.0 - smoothstep(0.91, 1.0,
-        length(shifted / vec2(14.5, 15.0)));
-      float rim = smoothstep(0.25, 1.0, windowDistance);
-      float upperShade = (1.0 - smoothstep(-18.0, -4.0, p.y)) * 0.035;
-      vec3 white = mix(vec3(0.972, 0.941, 0.899),
-                       vec3(0.865, 0.809, 0.747), rim * 0.43);
-      white -= vec3(upperShade);
-      vec3 result = mix(original, white, oldIris);
-      vec3 iris = portrait(center + shifted).rgb;
-      result = mix(result, iris, newIris);
-      return mix(original, result, eyeWindow * movement);
+      if (abs(p.x) > 38.0 || abs(p.y) > 28.0) return original;
+      // The eyelids stay anchored as the eyes move inside the curved face.
+      float r = length(p / vec2(23.0, 18.0));
+      vec2 delta = uEye * vec2(6.5, 4.5) * (1.0 - smoothstep(0.51, 1.0, r));
+      vec3 eye = portrait(vSource - delta).rgb;
+      if (uBlink < .001) return eye;
+      float x = p.x / 29.0;
+      float side = sign(center.x - 313.0);
+      float curve = x * x;
+      float corner = -7.0 * side * x;
+      float top = -20.0 + 14.0 * curve + corner;
+      float lower = 16.0 - 8.0 * curve + corner;
+      float closed = 7.0 - 7.0 * curve + corner;
+      float lid = mix(top, closed, uBlink);
+      float mask = (1.0 - smoothstep(.87, 1.15, abs(x)))
+        * smoothstep(top - 5.0, top + 1.0, p.y)
+        * (1.0 - smoothstep(lower, lower + 6.0, p.y));
+      vec3 skin = mix(portrait(center+vec2(p.x,-27.0)).rgb,
+                      portrait(center+vec2(p.x,23.0)).rgb, .49);
+      float covered = max(1.0 - smoothstep(lid-1.0, lid+1.0, p.y),
+                          smoothstep(mix(lower,closed,uBlink)-1.0, mix(lower,closed,uBlink)+1.0, p.y));
+      vec3 color = mix(eye, skin, covered);
+      float lash = 1.0 - smoothstep(1.4, 3.2, abs(p.y-lid));
+      color = mix(color, vec3(.17,.09,.075), lash);
+      return mix(eye, color, mask * smoothstep(0.0,.22,uBlink));
     }
 
     void main() {
@@ -154,7 +156,8 @@
     let ready = false;
     let program;
     let angleLocation;
-    let eyeLocation;
+    let eyeLocation, blinkLocation;
+    let blink = 0;
     let texture;
     let vertexBuffer;
     let indexBuffer;
@@ -215,6 +218,7 @@
       gl.uniform1i(gl.getUniformLocation(program, 'uTexture'), 0);
       angleLocation = gl.getUniformLocation(program, 'uAngles');
       eyeLocation = gl.getUniformLocation(program, 'uEye');
+      blinkLocation = gl.getUniformLocation(program, 'uBlink');
       gl.enable(gl.DEPTH_TEST);
       gl.depthFunc(gl.LEQUAL);
       gl.enable(gl.BLEND);
@@ -237,12 +241,13 @@
       gl.uniform3f(angleLocation, state.yaw * radians,
         state.pitch * radians, state.roll * radians);
       gl.uniform2f(eyeLocation, state.eyeX, state.eyeY);
+      gl.uniform1f(blinkLocation, blink);
       gl.drawElements(gl.TRIANGLES, mesh.indices.length, gl.UNSIGNED_SHORT, 0);
     }
 
     function resize() {
       const size = head.getBoundingClientRect().width || button.getBoundingClientRect().width;
-      const ratio = Math.min(window.devicePixelRatio || 1, 2.5);
+      const ratio = clamp(window.devicePixelRatio || 1, 1.75, 2.5);
       const pixels = Math.max(1, Math.round(size * ratio));
       if (canvas.width !== pixels || canvas.height !== pixels) {
         canvas.width = pixels;
@@ -261,6 +266,34 @@
       }
       draw();
     });
+
+    const companion = button.closest('.avatar-companion');
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    let blinkTimer, blinkFrame;
+    function scheduleBlink() {
+      clearTimeout(blinkTimer);
+      cancelAnimationFrame(blinkFrame);
+      if (blink) { blink = 0; draw(); }
+      if (document.hidden || companion.hidden || reduced.matches ||
+          !companion.classList.contains('on-screen') || companion.classList.contains('saying-hi')) return;
+      blinkTimer = setTimeout(() => {
+        if (!ready) return;
+        const start = performance.now();
+        function animate(now) {
+          const t = Math.max(0, now - start);
+          if (t >= 190) return scheduleBlink();
+          const amount = t < 70 ? t / 70 : Math.min(1, (190 - t) / 105);
+          blink = amount * amount * (3 - 2 * amount);
+          draw();
+          blinkFrame = requestAnimationFrame(animate);
+        }
+        blinkFrame = requestAnimationFrame(animate);
+      }, 3600 + Math.random() * 3200);
+    }
+    new MutationObserver(scheduleBlink).observe(companion, {attributeFilter:['class','hidden']});
+    reduced.addEventListener('change', scheduleBlink);
+    document.addEventListener('visibilitychange', scheduleBlink);
+    scheduleBlink();
 
     canvas.addEventListener('webglcontextlost', event => {
       event.preventDefault();

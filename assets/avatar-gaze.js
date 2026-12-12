@@ -18,10 +18,12 @@
     let pageSuspended = false;
     let returning = false;
     let greetingActive = false;
+    let idleTimer, positionFrame;
+    const docked = window.matchMedia('(max-width: 1239px)');
 
     const clamp = value => Math.max(-1, Math.min(1, value));
     const mayTrack = () => finePointer.matches && !reducedMotion.matches
-      && !document.hidden && !companion.hidden && !pageSuspended;
+      && companion.classList.contains("on-screen") && !document.hidden && !companion.hidden && !pageSuspended;
 
     function paint() {
       const set = (name, value, unit) => button.style.setProperty(name, `${value.toFixed(4)}${unit}`);
@@ -30,9 +32,9 @@
       const eyeX = clamp(eyes.x - head.x * 0.45);
       const eyeY = clamp(eyes.y - head.y * 0.45);
       // CSS is the fallback; the curved head renderer consumes the same pose.
-      const yaw = head.x * 18;
-      const pitch = head.y * (head.y < 0 ? 10 : 7);
-      const roll = head.x * 0.5;
+      const yaw = head.x * 14;
+      const pitch = head.y * (head.y < 0 ? 8 : 6);
+      const roll = head.x * 1.7;
       set('--head-x', 0, 'px');
       set('--head-y', 0, 'px');
       set('--head-yaw', yaw, 'deg');
@@ -50,6 +52,7 @@
       frame = null;
       previousTime = null;
       returning = false;
+      clearTimeout(idleTimer);
       lastPointer = null;
       head.x = head.y = eyes.x = eyes.y = target.x = target.y = 0;
       paint();
@@ -64,8 +67,8 @@
       }
       const elapsed = previousTime === null ? 1000 / 60 : Math.min(48, time - previousTime);
       previousTime = time;
-      const headBlend = 1 - Math.exp(-elapsed / (greetingActive ? 60 : returning ? 280 : 210));
-      const eyeBlend = 1 - Math.exp(-elapsed / (returning ? 90 : 80));
+      const headBlend = 1 - Math.exp(-elapsed / (greetingActive ? 42 : returning ? 295 : 150));
+      const eyeBlend = 1 - Math.exp(-elapsed / (returning ? 120 : 58));
       head.x += (target.x - head.x) * headBlend;
       head.y += (target.y - head.y) * headBlend;
       eyes.x += (target.x - eyes.x) * eyeBlend;
@@ -100,6 +103,7 @@
         reset();
         return;
       }
+      clearTimeout(idleTimer);
       lastPointer = null;
       target.x = target.y = 0;
       returning = true;
@@ -131,10 +135,15 @@
       updateTarget();
     }
 
-    button.addEventListener('avatar:positionchange', () => {
-      updateBounds();
-      start();
-    });
+    // The compact avatar scrolls with the personal notes section.
+    window.addEventListener('scroll', () => {
+      if (!docked.matches || !mayTrack() || positionFrame) return;
+      positionFrame = requestAnimationFrame(() => {
+        positionFrame = null;
+        updateBounds();
+        start();
+      });
+    }, {passive:true});
 
     button.addEventListener('avatar:greeting', event => {
       greetingActive = Boolean(event.detail?.active);
@@ -151,6 +160,8 @@
 
     document.addEventListener('pointermove', event => {
       if (event.pointerType !== 'mouse' || !mayTrack()) return;
+      clearTimeout(idleTimer);
+      idleTimer = setTimeout(returnToCenter, 2300);
       lastPointer = { x: event.clientX, y: event.clientY };
       returning = false;
       updateTarget();
@@ -188,9 +199,9 @@
 
     if (companion) {
       new MutationObserver(() => {
-        reset();
-        if (!companion.hidden) updateBounds();
-      }).observe(companion, { attributes: true, attributeFilter: ['hidden'] });
+        if (!mayTrack()) reset();
+        else updateBounds();
+      }).observe(companion, { attributes: true, attributeFilter: ['hidden','class'] });
     }
 
     updateBounds();

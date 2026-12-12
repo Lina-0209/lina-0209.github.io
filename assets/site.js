@@ -39,18 +39,6 @@
   if ('ResizeObserver' in window) new ResizeObserver(scheduleNav).observe(document.body);
   syncNav();
 
-  const example = document.querySelector('.pave-example');
-  if (example) {
-    const questions = example.querySelectorAll('[data-object]');
-    const answer = example.querySelector('.example-answer');
-    questions.forEach(button => button.addEventListener('click', () => {
-      example.dataset.target = button.dataset.object;
-      questions.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
-      answer.textContent = button.dataset.answer;
-    }));
-    example.classList.add('interactive');
-  }
-
   let toastTimer;
   function showToast(message) {
     const toast = document.querySelector('.toast');

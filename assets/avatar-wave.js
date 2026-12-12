@@ -72,7 +72,9 @@
         !Number.isInteger(frame) || frame < 0 || frame >= CROPS.length))) {
       throw new Error('Avatar wave texture frames must reference the source atlas.');
     }
-    const vertices = data.vertices.map((frame) => new Float32Array(frame));
+    // Enlarge the localized wrist arc without shifting the shoulder or torso.
+    const vertices = data.vertices.map((frame, index) => Float32Array.from(frame,
+      (value, i) => index < 2 ? value : value + .55 * (value - data.vertices[0][i])));
     return {
       vertices,
       uvs: data.uvs ? data.uvs.map((frame) => new Float32Array(frame)) : vertices,
@@ -162,7 +164,7 @@
 
     function resize(width) {
       if (Number.isFinite(width) && width > 0) displayWidth = width;
-      const ratio = clamp(window.devicePixelRatio || 1, 1, 2.5);
+      const ratio = clamp(window.devicePixelRatio || 1, 1.75, 2.5);
       const resolution = Math.max(1, Math.round(displayWidth * ratio));
       if (canvas.width !== resolution || canvas.height !== resolution) {
         canvas.width = resolution;
