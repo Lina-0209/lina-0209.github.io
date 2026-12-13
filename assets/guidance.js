@@ -2,7 +2,10 @@
   'use strict';
   const scene = document.querySelector('.guide-scene');
   const canvas = scene?.querySelector('canvas');
-  const c = canvas?.getContext('2d');
+  const hero = canvas?.getContext('2d');
+  const destination = document.querySelector('.destination canvas');
+  const footer = destination?.getContext('2d');
+  let c = hero;
   if (!c) return;
   const controls = scene.querySelector('.guide-controls');
   const button = controls.querySelector('button');
@@ -72,7 +75,9 @@
   }
 
   const duration = 8800; // Includes a short hold at the destination.
-  function paint(ms) {
+  function paint(ms, context = hero) {
+    c = context;
+    const atFooter = context === footer;
     const theme = document.documentElement.dataset;
     const dark = theme.theme === 'dark';
     const teal = theme.contrast === 'more' ? (dark ? '#8dffff' : '#003779') : (dark ? '#56d8c9' : '#0b847f');
@@ -80,7 +85,7 @@
     c.lineCap = c.lineJoin = 'round';
     c.clearRect(0,0,520,240);
     const progress = .17*ease(ms/1800) + .83*ease((ms-2760)/4890);
-    const detour = ease((ms-1850)/830);
+    const detour = atFooter ? .52 : ease((ms-1850)/830);
     const pathY = u => 187 - 49*u + detour*46*Math.sin(Math.PI*clamp((u-.17)/.83))**2;
     const x = 206 + 220*progress, y = pathY(progress);
     const scale = .69 - .14*progress;
@@ -117,7 +122,7 @@
     c.restore();
 
     const roll = 1-(1-clamp((ms-250)/1860))**2;
-    if (roll > 0) {
+    if (!atFooter && roll > 0) {
       c.save();
       const clear = ease((ms-3650)/2400);
       c.globalAlpha = clamp(roll*4)*(1-clear);
@@ -161,13 +166,14 @@
     }
     c.restore();
     // The two ends of the handle follow the mounted joint and the hand.
+    if (atFooter && document.querySelector('.avatar-companion').hidden) return;
     const hand = [hx+49*humanScale,hy-77*humanScale];
     const mount = [x-5*scale,y-(128-bob)*scale];
     const bend = [mount[0]-30,mount[1]-12];
     line([mount,bend,[hand[0]+13,hand[1]-2],hand],navy,5);
     line([mount,bend,[hand[0]+13,hand[1]-2]],'#86a7b3',1.7);
     line([hand,[hand[0]+12,hand[1]-2]],navy,8);
-    walker(hx,hy,humanScale,phase*.86,moving);
+    if (!atFooter) walker(hx,hy,humanScale,phase*.86,moving);
   }
 
   let elapsed = 0, last, frame;
@@ -193,7 +199,22 @@
     } else frame = requestAnimationFrame(step);
   }
   Promise.all([avatar.decode(),shell.decode()]).then(() => {
-    paint(0);
+    function renderScenes() {
+      if (footer) paint(960, footer);
+      paint(elapsed);
+    }
+    renderScenes();
+    if (footer) {
+      const companion = document.querySelector('.avatar-companion');
+      new MutationObserver(() => paint(960,footer)).observe(companion,{attributeFilter:['hidden']});
+      destination.hidden = false;
+      destination.previousElementSibling.hidden = true;
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(([entry]) => {
+          document.body.classList.toggle('at-destination',entry.intersectionRatio >= .25);
+        }, {threshold:.25}).observe(destination);
+      }
+    }
     scene.classList.add('ready');
     canvas.hidden = controls.hidden = false;
     button.addEventListener('click',() => {
@@ -213,7 +234,7 @@
         scene.classList.add('walking');
       }
     }).observe(scene);
-    new MutationObserver(() => paint(elapsed)).observe(document.documentElement,
+    new MutationObserver(renderScenes).observe(document.documentElement,
       {attributes:true,attributeFilter:['data-theme','data-contrast']});
   }).catch(() => { /* Keep the linked static illustration if either asset fails. */ });
 })();

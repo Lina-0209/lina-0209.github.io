@@ -137,7 +137,7 @@
 
     // The compact avatar scrolls with the personal notes section.
     window.addEventListener('scroll', () => {
-      if (!docked.matches || !mayTrack() || positionFrame) return;
+      if ((!docked.matches && !document.body.classList.contains('at-destination')) || !mayTrack() || positionFrame) return;
       positionFrame = requestAnimationFrame(() => {
         positionFrame = null;
         updateBounds();
@@ -156,6 +156,32 @@
         returning = !lastPointer;
       }
       start();
+    });
+
+    // One brief glance per action, followed by a return to the neutral pose.
+    function glance(x, y, duration) {
+      if (!mayTrack() || greetingActive) return;
+      clearTimeout(idleTimer);
+      lastPointer = null;
+      returning = false;
+      target.x = x;
+      target.y = y;
+      button.classList.add('has-look');
+      if (frame === null) frame = requestAnimationFrame(animate);
+      idleTimer = setTimeout(returnToCenter, duration);
+    }
+    document.addEventListener('toggle', event => {
+      if (event.target.open && event.target.matches('.project details, .personal-notes-section details')) {
+        glance(-.42,.84,1850);
+      }
+    },true);
+    document.querySelectorAll('.themes a').forEach(link => {
+      let timer;
+      const think = () => { timer = setTimeout(() => glance(-.55,-.68,1200),650); };
+      link.addEventListener('pointerenter', think);
+      link.addEventListener('pointerleave', () => clearTimeout(timer));
+      link.addEventListener('focus', () => { if (link.matches(':focus-visible')) think(); });
+      link.addEventListener('blur', () => clearTimeout(timer));
     });
 
     document.addEventListener('pointermove', event => {
@@ -204,6 +230,7 @@
       }).observe(companion, { attributes: true, attributeFilter: ['hidden','class'] });
     }
 
+    new MutationObserver(updateBounds).observe(document.body, {attributeFilter:['class']});
     updateBounds();
     paint();
   }

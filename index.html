@@ -14,7 +14,7 @@
   <link rel="icon" href="assets/favicon.svg?v=2" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/avatar.css?v=2">
-  <link rel="stylesheet" href="assets/home.css?v=5">
+  <link rel="stylesheet" href="assets/home.css?v=6">
   <script>
     try {
       if (localStorage.getItem('nan-theme') === 'dark') document.documentElement.dataset.theme = 'dark';
@@ -27,13 +27,13 @@
     document.documentElement.classList.add('js');
   </script>
   <script src="assets/site.js?v=83" defer></script>
-  <script src="assets/interactions.js?v=79" defer></script>
+  <script src="assets/interactions.js?v=80" defer></script>
   <script src="assets/showcase.js?v=22" defer></script>
-  <script src="assets/guidance.js?v=1" defer></script>
+  <script src="assets/guidance.js?v=2" defer></script>
   <script src="assets/avatar-wave.js?v=2" defer></script>
   <script src="assets/avatar.js?v=81" defer></script>
   <script src="assets/avatar-head.js?v=2" defer></script>
-  <script src="assets/avatar-gaze.js?v=14" defer></script>
+  <script src="assets/avatar-gaze.js?v=15" defer></script>
 </head>
 <body>
   <div class="reading-progress" aria-hidden="true"><span></span></div>
@@ -112,7 +112,7 @@
 
     <section class="interests-section page-width" id="interests" aria-labelledby="interests-title">
       <h2 id="interests-title">Research Interests</h2>
-      <div class="themes">
+      <div class="themes reveal">
         <a href="#pave">
           <svg viewBox="0 0 48 48" aria-hidden="true"><path class="wash" d="M3 24Q24-1 45 24Q24 49 3 24Z"/><circle cx="24" cy="24" r="8"/><circle cx="24" cy="24" r="3" fill="currentColor"/><path d="M5 14V7h8m22 0h8v7M5 34v7h8m22 0h8v-7"/></svg>
           <h3>Multimodal Learning</h3>
@@ -133,43 +133,43 @@
 
     <section class="research-section works-section page-width" id="publications" aria-labelledby="publications-title">
       <span class="legacy-anchor" id="research" aria-hidden="true"></span>
-      <div class="section-heading reveal"><div><h2 id="publications-title">Publications</h2></div><p class="section-intro">* Equal contribution</p></div>
+      <div class="section-heading reveal"><div><h2 id="publications-title">Publications &amp; Manuscripts</h2></div><p class="section-intro">* Equal contribution</p></div>
       <div class="project-list">
         <article id="pave" class="project featured reveal" data-showcase-index="01" data-research="multimodal">
-          <div class="project-visual"><a class="figure-link" href="assets/pave-paper.png?v=25" data-figure data-caption-en="PAVE · Motivation &amp; overview" aria-label="Enlarge PAVE figure"><img src="assets/thumbs/pave-paper.webp" width="2975" height="1600" loading="lazy" alt="PAVE motivation and conceptual overview: user needs, prior foundations, and BLV-informed supervision and learning."><span class="figure-zoom" aria-hidden="true">↗</span></a><div class="visual-caption"><span>PAVE · Motivation &amp; overview</span><span class="figure-hint">Click to enlarge</span></div></div>
+          <div class="project-visual"><a class="figure-link" href="assets/pave-paper.png?v=25" data-figure data-caption-en="PAVE · Motivation &amp; overview" aria-label="Enlarge PAVE figure"><img src="assets/thumbs/pave-paper.webp" width="2975" height="1600" loading="lazy" alt="PAVE motivation and conceptual overview: user needs, prior foundations, and BLV-informed supervision and learning."><span class="figure-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" width="17"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6m-3-3v6"/></svg></span></a><div class="visual-caption"><span>PAVE · Motivation &amp; overview</span><span class="figure-hint">Click to enlarge</span></div></div>
           <div class="project-copy">
             <h3>PAVE: Preference-Aligned Visual Egocentric Learning for the Blind and Low-Vision Users</h3>
             <p class="authors"><strong>Nan Li</strong>, Shaofeng Liang, Shiyun Zhao, et al.</p>
-            <div class="project-meta"><span class="project-kind">Manuscript</span><span class="review-status">Under review · WWW 2027</span></div>
+            <div class="project-meta"><span class="venue">WWW 2027</span><span class="review-status">Under review</span></div>
             <p class="project-description">PAVE aligns egocentric VLM responses with BLV users’ needs through preference-informed supervision, question-conditioned response policies, and correctness–quality-aware post-training.</p>
             <details class="paper-abstract"><summary>Abstract</summary><div class="detail-body"><p class="project-keywords"><span class="keywords-label">Keywords:</span> <span>Egocentric VideoQA; BLV Assistance; Preference Alignment; Reward-Based Post-Training</span></p><p>Egocentric video question answering enables blind and low-vision (BLV) users to query their immediate surroundings through natural language. However, existing benchmarks and models primarily optimize for semantic agreement with reference answers, reducing visual assistance to a purely factual matching task. In real-world scenarios, a factually correct response remains practically unhelpful if it lacks the spatial orientation, actionable detail, or conciseness required by the immediate task of the user. Drawing upon real BLV egocentric videos and authentic user queries from EgoBlind, we construct the PA-EgoQA, a preference-aligned dataset that reconstructs reference answers according to empirical BLV communication criteria. Based on this dataset, we introduce Preference-Aligned Visual Egocentric Learning (PAVE), a unified learning and inference framework that couples structured answer-policy fine-tuning with deterministic question-conditioned routing to adapt response formulation directly to the surface form of the query at inference time. We further align the model via FILTER-GRPO, which pairs a hierarchical correctness-quality reward with contrast-based candidate-group filtering to extract learning signals from both factual accuracy contrasts and fine-grained quality variations among correct answers. Extensive experiments across three vision-language backbones demonstrate consistent improvements in factual accuracy alongside substantial gains in assistive response quality. These results establish a concrete paradigm for translating human-centered response requirements into egocentric supervision, generation policies, and post-training objectives.</p></div></details>
           </div>
         </article>
         <article id="reroute" class="project reveal" data-showcase-index="02" data-research="reliability">
-          <div class="project-visual"><a class="figure-link" href="assets/reroute-paper.png?v=26" data-figure data-caption-en="ReRoute · Overview &amp; analysis" aria-label="Enlarge REROUTE figure"><img src="assets/thumbs/reroute-paper.webp" width="1832" height="1126" loading="lazy" alt="Overview of One Direction, Many Routes: token-level dynamic routes, a shared perturbation direction, mathematical interpretation, and coupled representation damage and routing amplification."><span class="figure-zoom" aria-hidden="true">↗</span></a><div class="visual-caption"><span>ReRoute · Overview &amp; analysis</span><span class="figure-hint">Click to enlarge</span></div></div>
+          <div class="project-visual"><a class="figure-link" href="assets/reroute-paper.png?v=26" data-figure data-caption-en="ReRoute · Overview &amp; analysis" aria-label="Enlarge REROUTE figure"><img src="assets/thumbs/reroute-paper.webp" width="1832" height="1126" loading="lazy" alt="Overview of One Direction, Many Routes: token-level dynamic routes, a shared perturbation direction, mathematical interpretation, and coupled representation damage and routing amplification."><span class="figure-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" width="17"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6m-3-3v6"/></svg></span></a><div class="visual-caption"><span>ReRoute · Overview &amp; analysis</span><span class="figure-hint">Click to enlarge</span></div></div>
           <div class="project-copy">
             <h3>One Direction, Many Routes: Uncovering a Shared Adversarial Vulnerability in Dynamic-Depth Language Models</h3>
             <p class="authors">Shiyun Zhao*, Shaofeng Liang*, <strong>Nan Li*</strong>, et al.</p>
-            <div class="project-meta"><span class="project-kind">Manuscript</span><span class="review-status">Under review · WWW 2027</span></div>
+            <div class="project-meta"><span class="venue">WWW 2027</span><span class="review-status">Under review</span></div>
             <p class="project-description">Investigating what adaptive computation shares. ReRoute uses routing-derived supervision to study shared adversarial vulnerabilities across dynamic-depth language models.</p>
             <details class="paper-abstract"><summary>Abstract</summary><div class="detail-body"><p class="project-keywords"><span class="keywords-label">Keywords:</span> <span>Dynamic-Depth LLMs; Adversarial Robustness; Adaptive Computation; Cross-Architecture Transfer</span></p><p>Large language models (LLMs) power a wide range of Web services, from search summarization to autonomous Web agents. To reduce the high computational cost of serving these models, dynamic-depth inference has emerged as an effective paradigm. Its token representations dynamically determine which layers to execute. Consequently, each representation serves a dual role: it encodes semantic content while simultaneously governing subsequent computation. In this work, we explore whether this mechanism could introduce a transferable vulnerability. Our key insight is that the routing decisions produced by a model on clean text provide intrinsic, label-free supervision. These decisions exist for any arbitrary input, require no task labels, and indicate on which side of each decision boundary the input currently resides. Based on this observation, we propose REROUTE that learns embedding perturbations to invert clean routing decisions while preserving language modeling fidelity along the original route. It also distills these perturbations into discrete token substitutions. REROUTE reduces the zero-shot accuracy of the source model by 42.9% and transfers across unseen routing architectures with relative accuracy drops of 33.3% to 35.3%. Moreover, the learned perturbations collapse onto a single dominant direction in the input embedding space. Our theoretical and causal analyses show that this shared direction emerges from aligned router-boundary pullbacks, simultaneously corrupting backbone representations and amplifying performance degradation through discrete rerouting.</p></div></details>
           </div>
         </article>
         <article id="obsbridge" class="project reveal" data-research="multimodal">
-          <div class="project-visual"><a class="figure-link" href="assets/obsbridge-overview.png?v=93" data-figure data-caption-en="ObsBridge · Motivation and framework overview" aria-label="Enlarge ObsBridge figure"><img src="assets/thumbs/obsbridge-overview.webp" width="2332" height="1132" loading="lazy" alt="ObsBridge overview: ego-view observation noise, historical recovery challenges, progressive adaptation, and observation-grounded social forecasting."><span class="figure-zoom" aria-hidden="true">↗</span></a><div class="visual-caption"><span>ObsBridge · Motivation and overview</span><span class="figure-hint">Click to enlarge</span></div></div>
+          <div class="project-visual"><a class="figure-link" href="assets/obsbridge-overview.png?v=93" data-figure data-caption-en="ObsBridge · Motivation and framework overview" aria-label="Enlarge ObsBridge figure"><img src="assets/thumbs/obsbridge-overview.webp" width="2332" height="1132" loading="lazy" alt="ObsBridge overview: ego-view observation noise, historical recovery challenges, progressive adaptation, and observation-grounded social forecasting."><span class="figure-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" width="17"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6m-3-3v6"/></svg></span></a><div class="visual-caption"><span>ObsBridge · Motivation and overview</span><span class="figure-hint">Click to enlarge</span></div></div>
           <div class="project-copy"><h3>ObsBridge: Observation-Grounded Conditioning for Ego Trajectory Prediction</h3>
             <p class="authors">Zhenhao Wang, Shaofeng Liang, Jiemin Wu, Sijia Chen, Keni Shi, <strong>Nan Li</strong>, et al.</p>
-            <div class="project-meta"><span class="project-kind">Manuscript</span><span class="review-status">Under review · CVPR 2027</span></div>
+            <div class="project-meta"><span class="venue">CVPR 2027</span><span class="review-status">Under review</span></div>
             <p class="project-description">ObsBridge conditions flow-based trajectory prediction on recovered histories and raw observation evidence, using progressive training to accommodate imperfect recovery.</p>
             <details class="paper-abstract"><summary>Abstract</summary><div class="detail-body"><p class="project-keywords"><span class="keywords-label">Keywords:</span> <span>Trajectory Prediction; Ego-Centric Vision; Uncertainty Estimation; Relational Reasoning</span></p><p>Pedestrian forecasting from ego-view observations is challenging because occlusion, limited visibility, and tracking errors corrupt observed motion histories. Such errors are particularly consequential for autonomous robot navigation. Existing paradigms typically either impute noisy history positions before forecasting or jointly train an auxiliary history reconstruction branch. However, predictors trained on clean histories may be sensitive to residual errors in recovered histories at deployment. Meanwhile, auxiliary reconstruction still computes inter-agent interactions over raw, corrupted coordinates. We investigate conditioning future prediction on both recovered historical states and raw observation evidence, with progressive training to accommodate imperfect recovery. Building on this insight, we propose ObsBridge, a flow-based trajectory forecasting framework with observation-grounded historical bridging. Specifically, ObsBridge first employs a frozen estimator to recover historical motion from agent-relative and ego-relative positions, image-plane locations, and visibility states. During training, we introduce an agent-wise curriculum that gradually replaces clean teacher histories with complete estimated histories before context encoding. This progressively exposes the predictor to estimated histories during training. Furthermore, we design a residual geometry adapter to fuse the encoded motion with original observation evidence. We aggregate the resulting representations through social attention to condition the flow-based trajectory generator. Extensive experiments across multiple benchmarks demonstrate that ObsBridge outperforms state-of-the-art methods. On EgoTraj-TBD, it reduces minADE@20 by 6.5% and minFDE@20 by 8.7%. Further experimental analysis can be found in the supplementary material. Code will be available upon acceptance.</p></div></details>
           </div>
         </article>
         <article id="drmot" class="project reveal" data-showcase-index="03" data-research="multimodal">
-          <div class="project-visual"><a class="figure-link" href="assets/drmot-paper.png?v=28" data-figure data-caption-en="DRMOT · Depth-aware tracking highlights" aria-label="Enlarge DRMOT figure"><img src="assets/thumbs/drmot-paper.webp" width="1366" height="1018" loading="lazy" alt="DRMOT highlights: depth-aware grounding from RGB-D inputs and depth-enhanced multi-object association."><span class="figure-zoom" aria-hidden="true">↗</span></a><div class="visual-caption"><span>DRMOT · Depth-aware tracking highlights</span><span class="figure-hint">Click to enlarge</span></div></div>
+          <div class="project-visual"><a class="figure-link" href="assets/drmot-paper.png?v=28" data-figure data-caption-en="DRMOT · Depth-aware tracking highlights" aria-label="Enlarge DRMOT figure"><img src="assets/thumbs/drmot-paper.webp" width="1366" height="1018" loading="lazy" alt="DRMOT highlights: depth-aware grounding from RGB-D inputs and depth-enhanced multi-object association."><span class="figure-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" width="17"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6m-3-3v6"/></svg></span></a><div class="visual-caption"><span>DRMOT · Depth-aware tracking highlights</span><span class="figure-hint">Click to enlarge</span></div></div>
           <div class="project-copy">
             <h3><a href="https://arxiv.org/pdf/2602.04692" target="_blank" rel="noopener noreferrer">DRMOT: A Dataset and Framework for RGBD Referring Multi-Object Tracking</a></h3>
             <p class="authors">Sijia Chen, Shaofeng Liang, Lijuan Ma, Yanqiu Yu, <strong>Nan Li</strong>, et al.</p>
-            <div class="project-meta"><span class="project-kind">Manuscript</span><span class="review-status">Under review · IEEE TCSVT</span></div>
+            <div class="project-meta"><span class="venue">IEEE TCSVT</span><span class="review-status">Under review</span></div>
             <p class="project-description">Bringing depth into language-guided tracking. DRSet connects RGB-D observations with referring expressions, supporting research on depth-aware spatial grounding and trajectory association.</p>
             <details class="paper-abstract"><summary>Abstract</summary><div class="detail-body"><p class="project-keywords"><span class="keywords-label">Keywords:</span> <span>RGB-D; Referring Multi-Object Tracking; Spatial Grounding; Multimodal Perception</span></p><p>Referring Multi-Object Tracking (RMOT) aims to track specific targets based on language descriptions, playing a vital role in interactive AI systems such as robotics and autonomous driving. However, existing RMOT methods rely exclusively on 2D RGB observations. Since similar 2D projections can correspond to different 3D configurations, the available observations may not uniquely determine the referred targets. This creates a fundamental mismatch between the task requirements and the available input. To advance research on the DRMOT task, we construct DRSet, a dataset tailored for the DRMOT task. DRSet comprises 2,076 referring expressions over 186 RGB-D source sequences. It features synchronized RGB images and depth maps paired with language descriptions, including explicit depth-dependent descriptions, to systematically evaluate spatial-semantic detection and tracking capabilities. Furthermore, we propose DRTrack, an MLLM-guided depth-referring tracking framework. DRTrack leverages a Geometric-Aware GRPO fine-tuned Multimodal Large Language Model (MLLM) to achieve precise spatial-semantic detection from joint L+RGB+D inputs, while incorporating explicit depth cues to enforce robust trajectory association. Extensive experiments on the DRSet dataset demonstrate the effectiveness of our framework.</p></div></details>
             <a class="text-link paper-link" href="https://arxiv.org/pdf/2602.04692" target="_blank" rel="noopener noreferrer">Paper PDF <span aria-hidden="true">↗</span></a>
@@ -177,11 +177,11 @@
         </article>
         <article id="photonic-nlpu" class="project reveal" data-showcase-index="04" data-research="reliability">
           <span id="logic-snn" aria-hidden="true" style="position:absolute;top:0;left:0"></span>
-          <div class="project-visual optical"><a class="figure-link" href="assets/logic-snn-mnist-method.svg?v=36" data-figure data-caption-en="Logic-SNN · MNIST architecture" aria-label="Enlarge Logic-SNN figure"><img src="assets/logic-snn-mnist-method.svg?v=36" width="2260" height="1550" loading="lazy" alt="Logic-SNN MNIST method: convolutional and dense logic layers with gain and LIF neurons, logic synapses, temporal state, soft training and hard Boolean-gate inference."><span class="figure-zoom" aria-hidden="true">↗</span></a><div class="visual-caption"><span>Logic-SNN · MNIST architecture</span><span class="figure-hint">Click to enlarge</span></div></div>
+          <div class="project-visual optical"><a class="figure-link" href="assets/logic-snn-mnist-method.svg?v=36" data-figure data-caption-en="Logic-SNN · MNIST architecture" aria-label="Enlarge Logic-SNN figure"><img src="assets/logic-snn-mnist-method.svg?v=36" width="2260" height="1550" loading="lazy" alt="Logic-SNN MNIST method: convolutional and dense logic layers with gain and LIF neurons, logic synapses, temporal state, soft training and hard Boolean-gate inference."><span class="figure-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" width="17"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6m-3-3v6"/></svg></span></a><div class="visual-caption"><span>Logic-SNN · MNIST architecture</span><span class="figure-hint">Click to enlarge</span></div></div>
           <div class="project-copy">
             <h3>All-Optical Neuromorphic Logic Processing Units and Large Model Inference Using Monolithic Black Phosphorus</h3>
             <p class="authors">Huide Wang, Yi Liu, Wenkai Wang, Ziqian Wang, Yihan Zhu, Yanqi Ge, Songrui Wei, Bowen Du, Meng Qiu, <strong>Nan Li</strong>, et al.</p>
-            <div class="project-meta"><span class="project-kind">Manuscript</span><span class="review-status">Under review · Nature Communications</span></div>
+            <div class="project-meta"><span class="venue">Nature Communications</span><span class="review-status">Under review</span></div>
             <p class="project-description">I developed and trained the differentiable logic-gate SNN component for this collaborative black-phosphorus photonic computing study, including the soft-to-hard Boolean-gate conversion and evaluation pipeline.</p>
             <details class="paper-abstract"><summary>Abstract</summary><div class="detail-body"><p class="project-keywords"><span class="keywords-label">Keywords:</span> <span>Photonic Computing; Neuromorphic Logic; Black Phosphorus; Spiking Neural Networks; Large Model Inference</span></p><p>The neuromorphic logic processing unit (nLPU) represents a significant evolutionary leap beyond conventional logic processing units (LPUs), offering a highly promising pathway to break through the von Neumann bottleneck via high-throughput, energy-efficient brain-inspired computing. However, achieving multifunctional and reconfigurable nLPUs within a single hardware platform remains a fundamental challenge. Here, we demonstrate a reconfigurable photonic nLPU computing architecture based on a single-layer black phosphorus (BP) van der Waals heterostructure. By integrating the anisotropic photoluminescence (PL) of BP with nonvolatile optically controlled ferroelectric modulation, this platform seamlessly achieves dynamic reconfigurable switching among seven fundamental Boolean logic operations (AND, OR, NOT, NOR, NAND, XOR, XNOR), while being compatible with both the continuous-time driving and discrete sparse spike event-driven mechanisms underpinning spiking neural networks (SNNs). By combining these physical logic primitives with a differentiable training strategy, our photonic nLPU architecture exhibits high-accuracy parallel pattern recognition capability, with substantially reduced computational latency and power consumption. In simulations, a Transformer with 8-bit optically encoded weights classified MNIST and CIFAR-10 images, and microring-based photonic matrix multiplication yielded a similar stage completion rate to the electronic baseline in closed-loop dexterous manipulation. This work bridges the gap between physical optical computing and neuro-symbolic logic architectures, laying the foundation for the development of next-generation intelligent photonic processors.</p></div></details>
           </div>
@@ -206,7 +206,7 @@
           </div>
         </article>
         <article id="berr" class="project reveal" data-showcase-index="01">
-          <div class="project-visual"><a class="figure-link" href="assets/berr-three-mechanism.png?v=95" data-figure data-caption-en="Beyond Glare · Three-mechanism pipeline" aria-label="Enlarge BERR figure"><img src="assets/thumbs/berr-three-mechanism.webp" width="3000" height="1956" loading="lazy" alt="BERR three-mechanism pipeline: degradation estimation, reliability-aware fusion, and residual restoration from a four-frame aligned eye-region burst."><span class="figure-zoom" aria-hidden="true">↗</span></a><div class="visual-caption"><span>Beyond Glare · Three-mechanism pipeline</span><span class="figure-hint">Click to enlarge</span></div></div>
+          <div class="project-visual"><a class="figure-link" href="assets/berr-three-mechanism.png?v=95" data-figure data-caption-en="Beyond Glare · Three-mechanism pipeline" aria-label="Enlarge BERR figure"><img src="assets/thumbs/berr-three-mechanism.webp" width="3000" height="1956" loading="lazy" alt="BERR three-mechanism pipeline: degradation estimation, reliability-aware fusion, and residual restoration from a four-frame aligned eye-region burst."><span class="figure-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" width="17"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6m-3-3v6"/></svg></span></a><div class="visual-caption"><span>Beyond Glare · Three-mechanism pipeline</span><span class="figure-hint">Click to enlarge</span></div></div>
           <div class="project-copy"><div class="project-meta"><span class="project-kind">Research project</span><span class="plain-status">Independent model development</span></div>
             <h3 class="long-title">Beyond Glare: Reliability-Aware Burst Restoration for Robust Facial Expression Recognition</h3><p class="project-subtitle">BERR · Reliability-aware four-frame restoration</p>
             <p class="project-description">BERR uses physics-inspired four-frame restoration to recover eye cues obscured by eyeglass glare for robust expression recognition.</p>
@@ -214,7 +214,7 @@
           </div>
         </article>
         <article id="logic-language-modeling" class="project reveal">
-          <div class="project-visual optical"><a class="figure-link" href="assets/gategru-conversion-pipeline.svg?v=67" data-figure data-figure-group="gategru" data-caption-en="RecurBool · Quantization, logic compilation, and recurrent state feedback" aria-label="Enlarge RecurBool conversion pipeline"><img src="assets/gategru-conversion-pipeline.svg?v=67" width="2200" height="1710" loading="lazy" alt="RecurBool pipeline from a pretrained GRU through training-data calibration and Boolean logic compilation to recurrent execution."><span class="figure-zoom" aria-hidden="true">↗</span></a><div hidden><a class="figure-link" href="assets/gategru-five-bit-network.svg?v=67" data-figure data-figure-group="gategru" data-caption-en="RecurBool · Five-bit encoded recurrent network" aria-label="Enlarge RecurBool five-bit network"><img src="assets/gategru-five-bit-network.svg?v=67" width="2280" height="1130" loading="lazy" alt="RecurBool reset and update gates, candidate generation, state mixing, and output readout."></a></div><div class="visual-caption"><span>RecurBool · View pipeline &amp; network</span><span class="figure-hint">Click to enlarge</span></div></div>
+          <div class="project-visual optical"><a class="figure-link" href="assets/gategru-conversion-pipeline.svg?v=67" data-figure data-figure-group="gategru" data-caption-en="RecurBool · Quantization, logic compilation, and recurrent state feedback" aria-label="Enlarge RecurBool conversion pipeline"><img src="assets/gategru-conversion-pipeline.svg?v=67" width="2200" height="1710" loading="lazy" alt="RecurBool pipeline from a pretrained GRU through training-data calibration and Boolean logic compilation to recurrent execution."><span class="figure-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" width="17"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6m-3-3v6"/></svg></span></a><div hidden><a class="figure-link" href="assets/gategru-five-bit-network.svg?v=67" data-figure data-figure-group="gategru" data-caption-en="RecurBool · Five-bit encoded recurrent network" aria-label="Enlarge RecurBool five-bit network"><img src="assets/gategru-five-bit-network.svg?v=67" width="2280" height="1130" loading="lazy" alt="RecurBool reset and update gates, candidate generation, state mixing, and output readout."></a></div><div class="visual-caption"><span>RecurBool · View pipeline &amp; network</span><span class="figure-hint">Click to enlarge</span></div></div>
           <div class="project-copy"><div class="project-meta"><span class="project-kind">Research project</span><span class="plain-status">2026 — Present · HKUST (GZ) / SZU</span></div>
             <h3 class="long-title">RecurBool: Boolean Circuit Compilation Toward Photonic Recurrent Computing</h3>
             <p class="project-description">Compiling recurrent language models into fixed Boolean circuits as a verifiable foundation for future photonic recurrent computing.</p>
@@ -222,7 +222,7 @@
           </div>
         </article>
         <article class="project reveal" id="optical-attention" data-showcase-index="03">
-          <div class="project-visual optical"><a class="figure-link" href="assets/optical-attention-framework.svg" data-figure data-caption-en="Optical attention · Proposed architecture" aria-label="Enlarge optical attention figure"><img src="assets/thumbs/optical-attention.webp" width="2720" height="1620" loading="lazy" alt="Proposed carrier-mediated all-optical channel attention architecture for diffractive neural computing using broad-area VCSOA cross-gain modulation."><span class="figure-zoom" aria-hidden="true">↗</span></a><div class="visual-caption"><span>Optical attention · Proposed architecture</span><span class="figure-hint">Click to enlarge</span></div></div>
+          <div class="project-visual optical"><a class="figure-link" href="assets/optical-attention-framework.svg" data-figure data-caption-en="Optical attention · Proposed architecture" aria-label="Enlarge optical attention figure"><img src="assets/thumbs/optical-attention.webp" width="2720" height="1620" loading="lazy" alt="Proposed carrier-mediated all-optical channel attention architecture for diffractive neural computing using broad-area VCSOA cross-gain modulation."><span class="figure-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" width="17"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6m-3-3v6"/></svg></span></a><div class="visual-caption"><span>Optical attention · Proposed architecture</span><span class="figure-hint">Click to enlarge</span></div></div>
           <div class="project-copy"><div class="project-meta"><span class="project-kind">Research proposal</span><span class="plain-status">Architecture proposal & feasibility study</span></div>
             <h3 class="long-title">Carrier-Mediated All-Optical Channel Attention for Diffractive Neural Computing</h3><p class="project-subtitle">Input-adaptive optical feature recalibration</p>
             <p class="project-description">Investigating input-adaptive optical feature recalibration through diffractive computation and VCSOA cross-gain modulation. I conceived the architecture and developed its preliminary feasibility plan.</p>
@@ -236,7 +236,7 @@
       <div class="section-heading reveal"><div><h2 id="platforms-title">Platforms</h2></div></div>
       <div class="project-list">
         <article class="project reveal" id="stem-platform">
-          <div class="project-visual"><a class="figure-link" href="assets/stem-platform-workspace.png?v=46" data-figure data-figure-group="stem" data-caption-en="STEM platform · AI tutoring workspace" aria-label="Enlarge STEM platform screenshot"><img src="assets/thumbs/stem-platform-workspace.webp" width="2940" height="1624" loading="lazy" alt="STEM Agent workspace with AI physics tutoring, teaching and practice modes, learning history, and an interactive tutor character."><span class="figure-zoom" aria-hidden="true">↗</span></a><div hidden><a class="figure-link" href="assets/stem-platform-poster-20261105.webp?v=58" data-figure data-figure-group="stem" data-figure-pdf="assets/stem-platform-poster.pdf?v=55" data-caption-en="Future-Proofing STEM Education · Project poster" aria-label="Enlarge STEM project poster"><img src="assets/stem-platform-poster-20261105.webp?v=58" width="1334" height="3000" loading="lazy" alt="Project poster presenting the STEM Agent team, platform capabilities, and five interdisciplinary contributions."></a></div><div class="visual-caption"><span>Workspace · View screenshot &amp; poster</span><span class="figure-hint">Click to enlarge</span></div></div>
+          <div class="project-visual"><a class="figure-link" href="assets/stem-platform-workspace.png?v=46" data-figure data-figure-group="stem" data-caption-en="STEM platform · AI tutoring workspace" aria-label="Enlarge STEM platform screenshot"><img src="assets/thumbs/stem-platform-workspace.webp" width="2940" height="1624" loading="lazy" alt="STEM Agent workspace with AI physics tutoring, teaching and practice modes, learning history, and an interactive tutor character."><span class="figure-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" width="17"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6m-3-3v6"/></svg></span></a><div hidden><a class="figure-link" href="assets/stem-platform-poster-20261105.webp?v=58" data-figure data-figure-group="stem" data-figure-pdf="assets/stem-platform-poster.pdf?v=55" data-caption-en="Future-Proofing STEM Education · Project poster" aria-label="Enlarge STEM project poster"><img src="assets/stem-platform-poster-20261105.webp?v=58" width="1334" height="3000" loading="lazy" alt="Project poster presenting the STEM Agent team, platform capabilities, and five interdisciplinary contributions."></a></div><div class="visual-caption"><span>Workspace · View screenshot &amp; poster</span><span class="figure-hint">Click to enlarge</span></div></div>
           <div class="project-copy">
             <div class="project-meta"><span class="project-kind">Collaborative platform</span></div>
             <h3 class="long-title"><a href="https://139.199.17.201/" target="_blank" rel="noopener noreferrer">Future-Proofing STEM Education: Integrating AI Literacy and Immersive Technologies</a></h3>
@@ -255,10 +255,10 @@
         </article>
         <article class="project reveal" id="toefl-platform">
           <div class="project-visual toefl-gallery">
-            <a class="figure-link" href="assets/toefl-workspace.png?v=41" data-figure data-figure-group="toefl" data-caption-en="TOEFL Speaking Studio · Practice workspace" aria-label="Enlarge TOEFL workspace screenshot"><img src="assets/thumbs/toefl-workspace.webp" width="3840" height="1916" loading="lazy" alt="TOEFL Speaking Studio workspace for uploading question screenshots and answer recordings."><span class="figure-zoom" aria-hidden="true">↗</span></a>
+            <a class="figure-link" href="assets/toefl-workspace.png?v=41" data-figure data-figure-group="toefl" data-caption-en="TOEFL Speaking Studio · Practice workspace" aria-label="Enlarge TOEFL workspace screenshot"><img src="assets/thumbs/toefl-workspace.webp" width="3840" height="1916" loading="lazy" alt="TOEFL Speaking Studio workspace for uploading question screenshots and answer recordings."><span class="figure-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" width="17"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6m-3-3v6"/></svg></span></a>
             <div hidden>
-              <a class="figure-link" href="assets/toefl-repeat-feedback.png?v=41" data-figure data-figure-group="toefl" data-caption-en="TOEFL Speaking Studio · Listen and Repeat feedback" aria-label="Enlarge TOEFL repeat feedback screenshot"><img src="assets/toefl-repeat-feedback.png?v=41" width="2196" height="1196" loading="lazy" alt="Listen and Repeat practice feedback with playback, reference transcription, scoring rationale and suggestions."><span class="figure-zoom" aria-hidden="true">↗</span></a>
-              <a class="figure-link" href="assets/toefl-interview-feedback.png?v=41" data-figure data-figure-group="toefl" data-caption-en="TOEFL Speaking Studio · Interview feedback and answer refinement" aria-label="Enlarge TOEFL interview feedback screenshot"><img src="assets/toefl-interview-feedback.png?v=41" width="2138" height="1502" loading="lazy" alt="Interview practice feedback and a suggested answer refined from the learner's original response."><span class="figure-zoom" aria-hidden="true">↗</span></a>
+              <a class="figure-link" href="assets/toefl-repeat-feedback.png?v=41" data-figure data-figure-group="toefl" data-caption-en="TOEFL Speaking Studio · Listen and Repeat feedback" aria-label="Enlarge TOEFL repeat feedback screenshot"><img src="assets/toefl-repeat-feedback.png?v=41" width="2196" height="1196" loading="lazy" alt="Listen and Repeat practice feedback with playback, reference transcription, scoring rationale and suggestions."><span class="figure-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" width="17"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6m-3-3v6"/></svg></span></a>
+              <a class="figure-link" href="assets/toefl-interview-feedback.png?v=41" data-figure data-figure-group="toefl" data-caption-en="TOEFL Speaking Studio · Interview feedback and answer refinement" aria-label="Enlarge TOEFL interview feedback screenshot"><img src="assets/toefl-interview-feedback.png?v=41" width="2138" height="1502" loading="lazy" alt="Interview practice feedback and a suggested answer refined from the learner's original response."><span class="figure-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" width="17"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6m-3-3v6"/></svg></span></a>
             </div>
             <div class="visual-caption"><span>Workspace · View 3 screenshots</span></div>
           </div>
@@ -291,6 +291,45 @@
           </li>
         </ol>
         <aside class="working-with"><h3>Working with</h3><p>Python · PyTorch · MATLAB · Bash</p><p>Multimodal evaluation, supervised fine-tuning, reinforcement learning post-training, VLA evaluation, closed-loop navigation, scientific figure design and visualization, and research software.</p></aside></div>
+      <section id="journey" class="journey reveal" aria-labelledby="journey-title">
+        <h3 id="journey-title">Research Journey</h3>
+        <ol role="list">
+          <li>
+            <a href="#photonic-nlpu">
+              <svg viewBox="0 0 84 72" aria-hidden="true">
+                <path class="wash" d="M9 45 43 25 75 43 41 63Z"/>
+                <path d="M9 45 43 25 75 43 41 63ZM25 35l32 19M59 34 24 54M42 14v27" stroke-dasharray="3 4"/>
+                <path d="M11 26c10-36 20 36 31 0S63 62 74 26" stroke-width="2.6"/>
+                <g fill="currentColor"><circle cx="9" cy="45" r="2.5"/><circle cx="41" cy="63" r="2.5"/><circle cx="75" cy="43" r="2.5"/><circle cx="42" cy="26" r="3.5"/></g>
+              </svg>
+              <span><strong>Physics</strong>Physical modeling &amp; optical computing</span>
+            </a>
+          </li>
+          <li>
+            <a href="#pave">
+              <svg viewBox="0 0 84 72" aria-hidden="true">
+                <rect x="6" y="20" width="48" height="37" rx="6" class="wash"/>
+                <path d="m7 50 13-13 10 10 6-6 16 14"/><circle cx="18" cy="30" r="4"/>
+                <path d="M40 9h31q6 0 6 6v17q0 6-6 6H55L43 47v-9h-3q-6 0-6-6V15q0-6 6-6Z" class="paper-fill"/>
+                <path d="M44 19h22m-22 8h15" stroke-width="2.6"/>
+              </svg>
+              <span><strong>Multimodal AI</strong>First-person vision &amp; language</span>
+            </a>
+          </li>
+          <li>
+            <a href="#robotic-guidance">
+              <svg viewBox="0 0 84 72" aria-hidden="true">
+                <path d="M6 56q13 9 25 3l35-15q10-5 2-10l-6-4" stroke-dasharray="3 4"/>
+                <path class="wash" d="M64 33S52 22 52 15a12 12 0 0 1 24 0c0 7-12 18-12 18Z"/>
+                <circle cx="64" cy="15" r="4"/>
+                <path d="m10 28 7-4h22l7 8-3 5H13Zm8-4-8-9H4m14 21-6 10 7 7m18-17-6 9 7 7m-14-16-3 7 5 6m16-13-2 6 6 6" stroke-width="2.5"/>
+                <path d="M21 30h10m19-4q6 4 3 10"/>
+              </svg>
+              <span><strong>Embodied Intelligence</strong>Human–robot collaboration &amp; assistive navigation</span>
+            </a>
+          </li>
+        </ol>
+      </section>
     </section>
 
     <section class="personal-notes-section page-width" id="personal-notes" aria-labelledby="personal-notes-title">
@@ -305,6 +344,12 @@
         <p>Looking ahead, I really hope to keep working on AI for blind and low-vision assistance. There are still so many problems to solve, from understanding dynamic environments to giving trustworthy, timely, and useful answers. I would love to see our research go beyond papers and benchmarks and eventually become something that genuinely helps people navigate the world with greater confidence and independence. And if the ideas we develop can one day help other underserved communities too, that would mean even more to me.</p>
       </div>
       </details>
+    </section>
+
+    <section class="contact-section" id="contact" aria-labelledby="contact-title"><div class="contact-inner page-width"><div class="contact-copy reveal"><div><h2 id="contact-title">Get in touch</h2><p>I welcome conversations about PhD opportunities and research in human-centered embodied intelligence, multimodal learning, and human–robot collaboration.</p></div><div class="contact-actions"><a class="email-address" href="mailto:nli841@connect.hkust-gz.edu.cn">nli841@connect.hkust-gz.edu.cn <span aria-hidden="true">↗</span></a><button type="button" class="copy-email" data-copy-email>Copy email</button></div></div>
+        <div class="destination">
+          <img src="assets/guidance.svg" width="520" height="285" alt="" loading="lazy">
+          <canvas width="1040" height="480" hidden aria-hidden="true"></canvas>
       <button type="button" class="avatar-restore" hidden aria-label="Show Nan Li’s avatar" title="Show avatar">
         <svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 10v.5m6-.5v.5m-6 4q3 3.2 6 0"/></svg>
       </button>
@@ -316,12 +361,21 @@
       <span class="avatar-body"></span>
       <span class="avatar-head"><span class="avatar-eye-whites"></span><span class="avatar-head-image"></span><span class="avatar-eye-window eye-left"><span class="avatar-iris-source"></span></span><span class="avatar-eye-window eye-right"><span class="avatar-iris-source"></span></span></span>
     </span></button></div>
+        </div>
+      </div>
     </section>
-
-    <section class="contact-section reveal" id="contact" aria-labelledby="contact-title"><div class="contact-inner page-width"><div><h2 id="contact-title">Get in touch</h2><p>I welcome conversations about PhD opportunities and research in human-centered embodied intelligence, multimodal learning, and human–robot collaboration.</p></div><div class="contact-actions"><a class="email-address" href="mailto:nli841@connect.hkust-gz.edu.cn">nli841@connect.hkust-gz.edu.cn <span aria-hidden="true">↗</span></a><button type="button" class="copy-email" data-copy-email>Copy email</button></div></div></section>
   </main>
-  <footer class="page-width site-footer"><span>© <span data-year>2026</span> Nan Li</span><span>Human-Centered AI · Embodied Intelligence · Multimodal Learning</span><a href="#about">Back to top ↑</a></footer>
-  <dialog class="figure-dialog" data-figure-dialog aria-labelledby="figure-caption"><div class="lightbox-inner"><button class="figure-close" type="button" data-figure-close aria-label="Close figure">×</button><img data-figure-image alt=""><p id="figure-caption" data-figure-caption aria-live="polite"></p><p data-figure-error hidden></p><a class="figure-original text-link" data-figure-original target="_blank" rel="noopener noreferrer" hidden></a><div class="figure-gallery-controls" data-figure-controls hidden><button type="button" data-figure-prev aria-label="Previous image">←</button><span data-figure-count aria-live="polite"></span><button type="button" data-figure-next aria-label="Next image">→</button></div></div></dialog>
+  <footer class="page-width site-footer"><span>© <span data-year>2026</span> Nan Li</span><em>Making intelligent systems more reliable, accessible, and human-centered.</em><a href="#about">Back to top ↑</a></footer>
+  <dialog class="figure-dialog" data-figure-dialog aria-labelledby="figure-caption"><div class="lightbox-inner"><div class="viewer-tools">
+    <div role="group" aria-label="Image zoom" class="zoom-tools">
+      <button type="button" data-zoom="-1" aria-label="Zoom out" title="Zoom out (−)">−</button>
+      <button type="button" data-zoom="0" aria-label="Fit image" title="Fit image (0)"><span aria-live="polite">Fit</span></button>
+      <button type="button" data-zoom="1" aria-label="Zoom in" title="Zoom in (+)">+</button>
+    </div>
+    <button class="figure-close" type="button" data-figure-close aria-label="Close figure">×</button></div>
+    <div class="figure-viewport" tabindex="0" role="region" aria-label="Figure. Use plus and minus to zoom, arrow keys to pan, and zero to fit.">
+      <img data-figure-image alt="" draggable="false">
+    </div><p id="figure-caption" data-figure-caption aria-live="polite"></p><p data-figure-error hidden></p><a class="figure-original text-link" data-figure-original target="_blank" rel="noopener noreferrer" hidden></a><div class="figure-gallery-controls" data-figure-controls hidden><button type="button" data-figure-prev aria-label="Previous image">←</button><span data-figure-count aria-live="polite"></span><button type="button" data-figure-next aria-label="Next image">→</button></div></div></dialog>
   <div class="toast" role="status" aria-live="polite" hidden></div>
 </body>
 </html>
