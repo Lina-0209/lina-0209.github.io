@@ -24,7 +24,7 @@ The `.nojekyll` file keeps GitHub Pages from processing these static files with 
 - `assets/thumbs/`: small WebP previews. Each gallery link points to the original figure.
 - `assets/interactions.js` supports figure viewing, scroll progress and one-time entrance transitions. Use + and − to zoom, 0 to fit, and the arrow keys to pan or switch fitted gallery images. Escape returns to the thumbnail.
 - `assets/spatial-field.svg` is the decorative point pattern behind the hero artwork.
-- The three links in `#journey` connect the physics, multimodal AI and embodied intelligence illustrations with the corresponding projects. The footer uses the same interactive avatar as the floating desktop control.
+- The three links in `#journey` connect the physics, multimodal AI and embodied intelligence illustrations with the corresponding projects. The hero and footer show a separate illustrated blind pedestrian holding the robotic guide dog’s handle. The interactive avatar stays in the desktop margin or beside Beyond the Papers on smaller screens.
 
 For a local preview, run `python3 -m http.server 8000` in this directory and open http://localhost:8000/.
 

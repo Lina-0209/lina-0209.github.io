@@ -135,9 +135,9 @@
       updateTarget();
     }
 
-    // The compact avatar scrolls with the personal notes section.
+    // On small screens the avatar stays alongside the personal notes.
     window.addEventListener('scroll', () => {
-      if ((!docked.matches && !document.body.classList.contains('at-destination')) || !mayTrack() || positionFrame) return;
+      if (!docked.matches || !mayTrack() || positionFrame) return;
       positionFrame = requestAnimationFrame(() => {
         positionFrame = null;
         updateBounds();
@@ -230,7 +230,6 @@
       }).observe(companion, { attributes: true, attributeFilter: ['hidden','class'] });
     }
 
-    new MutationObserver(updateBounds).observe(document.body, {attributeFilter:['class']});
     updateBounds();
     paint();
   }
