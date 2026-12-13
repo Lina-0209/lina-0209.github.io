@@ -358,3 +358,23 @@ p a:hover,.text-link:hover,.contact-actions a:hover{text-decoration-thickness:2p
   .lightbox-inner:has(.figure-viewport:not(.is-zoomed)){height:auto;max-height:92dvh}
   .figure-viewport:not(.is-zoomed){flex:0 1 auto;height:clamp(150px,calc(89vw * var(--image-ratio, .6)),68dvh)}
 }
+
+/* Resource links and the compact honors list */
+.project-resources{display:flex;flex-wrap:wrap;gap:5px 20px;align-items:center}
+.project-resources a{display:inline-flex;align-items:center;gap:7px;min-height:31px;font-size:.9rem;font-weight:630;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.project-resources a:hover{text-decoration-thickness:2px}
+.project-resources + details{margin-top:2px}
+[data-theme=dark] .project-resources img{filter:invert(1)}
+.honors{padding:24px 0 30px;border-top:1px solid var(--rule)}
+.honors h3{font-size:1.32rem;letter-spacing:-.03em}
+.honors ul{padding:0;margin:14px 0 0;list-style:none}
+.honors li{display:grid;grid-template-columns:110px 1fr;font-size:.95rem;gap:14px;padding:7px 0;align-items:baseline}
+.honors li span{font-size:.85rem;color:var(--accent);font-variant-numeric:tabular-nums;font-weight:630}
+.honors strong{font-weight:610}
+@media(min-width:841px){
+  .themes h3{min-height:2.7em;text-wrap:balance}
+}
+@media(max-width:660px){
+  .honors li{grid-template-columns:1fr;gap:2px;padding-block:9px}
+  .project-resources a{min-height:38px}
+}

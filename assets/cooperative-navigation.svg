@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="480" viewBox="0 0 1080 480" role="img" aria-labelledby="title desc">
+  <title id="title">Cooperative navigation with a robotic guide dog</title>
+  <desc id="desc">The robot interprets the traveler’s steps and checks the shared space before guiding a turn. The turn gives both partners new information.</desc>
+  <defs>
+    <pattern id="grid" width="32" height="16" patternUnits="userSpaceOnUse"><path d="M0 0l32 16M32 0 0 16" stroke="#addbda" stroke-width="1"/></pattern>
+    <g id="space" fill="none"><circle r="116" fill="#edf8f8"/><ellipse cy="53" rx="134" ry="55" fill="url(#grid)"/></g>
+    <g id="joint" fill="#fff" stroke="#0b817c" stroke-width="4"><circle r="7"/></g>
+    <g id="waypoint" fill="#087d76"><path d="M0 0Q-23-21-23-37a23 23 0 1 1 46 0Q23-21 0 0"/><circle cy="-37" r="9" fill="white"/></g>
+    <g id="dog" stroke="#143e53" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+      <path d="m-24 0-15 34 19 25m59-59-8 30 20 24" fill="none" stroke-width="10"/>
+      <path d="M-52-17h91l19 13-8 15h-96Z" fill="#b3d4df"/>
+      <path d="M-53-15h82l7 27h-83Z" fill="#fff"/><path d="M-17-2H8" stroke="#0caa98"/>
+      <path d="m-41 8-14 34 18 22M20 8 8 41l19 23" fill="none" stroke-width="12"/>
+      <circle cx="-41" cy="5" r="8" fill="#5ad1bd"/><circle cx="20" cy="5" r="8" fill="#5ad1bd"/>
+      <path d="M46-11l5 11" stroke="#5ce6cc"/>
+    </g>
+  </defs>
+  <rect width="1080" height="480" rx="20" fill="#fff"/>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <g transform="translate(171 151)">
+      <use href="#space"/>
+      <path d="M-51 2-18 31-39 82M-51 2-52 48-9 85" stroke="#20405a" stroke-width="18" fill="none"/>
+      <path d="M-51 2-51 48-9 85" stroke="#46748f" stroke-width="15" fill="none"/>
+      <path d="M-68 6-60-48Q-37-67-24-41L-30 6Z" fill="#179c91" stroke="#0a686b" stroke-width="3"/>
+      <circle cx="-42" cy="-73" r="18" fill="#1a3b51"/>
+      <path d="m-38-37 19 26 38 7m-71-34-25 22-2 27" stroke="#167d7d" stroke-width="12" fill="none"/>
+      <path d="M19-4 87 25" stroke="#21485b" stroke-width="6"/>
+      <use href="#joint" x="-42"/><use href="#joint" x="-51" y="47"/><use href="#joint" x="-9" y="85"/><use href="#joint" x="19" y="-4"/>
+      <path d="M10-63h15l7-15 10 32 10-44 13 45 8-18h25" stroke="#e7873b" stroke-width="6" fill="none"/>
+    </g>
+    <g transform="translate(526 151)">
+      <use href="#space"/>
+      <path d="M-76 39 99-64 104 47Z" fill="#7eddd0" opacity=".45"/>
+      <path d="m-76 39 175-103M-76 39l180 8" stroke="#088981" stroke-width="3" stroke-dasharray="7 9"/>
+      <g transform="translate(39 -33)" stroke="#c7742c" stroke-width="3">
+        <path d="M-28 3 0-11 28 3 0 17Z" fill="#ffe0ac"/><path d="M-28 3v49L0 66V17Z" fill="#ffc378"/><path d="M28 3v49L0 66V17Z" fill="#eb9046"/>
+      </g>
+      <path d="M-28 43V-24q0-46 52-58M-28 43 37 76 94 43" fill="none" stroke="#0c7a74" stroke-width="4" stroke-dasharray="3 9"/>
+      <rect x="-111" y="18" width="52" height="40" rx="11" fill="#174059"/><circle cx="-76" cy="38" r="10" fill="#6cf0d4"/>
+    </g>
+    <g transform="translate(894 151)">
+      <use href="#space"/>
+      <path d="M-113 89Q-60 70-13 67T76 42Q104 20 75-2L46-20Q20-33 63-47" stroke="#008b83" fill="none" stroke-width="6" stroke-dasharray="8 12"/>
+      <path d="m-105-35 47 3 42 36" fill="none" stroke="#133c55" stroke-width="6"/>
+      <use href="#dog" transform="translate(-17 12) scale(1.06)"/>
+      <use href="#waypoint" x="67" y="-49"/>
+    </g>
+    <path d="M341 133v36m-18-18h36m322 0h49m-17-17 17 17-17 17" stroke="#178d85" fill="none" stroke-width="7"/>
+    <path d="M895 356v27q0 14-14 14H190q-16 0-16-16v-24m-11 13 11-13 11 13" fill="none" stroke="#6dadaf" stroke-width="3.5"/>
+  </g>
+  <g text-anchor="middle" font-family="Arial, sans-serif">
+    <g fill="#14374a" font-size="32" font-weight="bold"><text x="171" y="311">Infer intent</text><text x="526" y="311">Check clearance</text><text x="894" y="311">Guide the turn</text></g>
+    <text x="540" y="447" fill="#076762" font-size="25">Each step changes the view and the traveler’s movement.</text>
+  </g>
+</svg>
